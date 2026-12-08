@@ -6,7 +6,7 @@
   "background_color": "#ffffff",
   "theme_color": "#008751",
   "icons": [
-    { "src": "logo-ayou.jpg", "sizes": "192x192", "type": "image/jpeg" },
-    { "src": "logo-ayou.jpg", "sizes": "512x512", "type": "image/jpeg" }
+    { "src": "IMG-20261208-WA0143.jpg", "sizes": "192x192", "type": "image/jpeg" },
+    { "src": "IMG-20261208-WA0143.jpg", "sizes": "512x512", "type": "image/jpeg" }
   ]
 }
