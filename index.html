@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head> 
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#008751">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COURS DE VACANCES AYOU</title>
@@ -501,6 +503,11 @@ function printEncadrants(){window.print()}
 function printPaiement(){window.print()}
 function printPrim(cardId,titre){var card=document.getElementById(cardId);if(!card)return;var w=window.open("","_blank");w.document.write("<html><head><title>"+titre+" - Primaire</title><style>body{font-family:Arial} table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid #333;padding:6px;text-align:center} th{background:#0f3d2e;color:#fff} button{display:none} h1,h2{text-align:center} @page{size:A4 landscape}</style></head><body><h1>COURS DE VACANCES - AYOU</h1><h2>Tableau Primaire - "+titre+"</h2><p style='text-align:center'>Nom - Prenom - Sexe - Classe - Exp Ecrite - Lecture - Maths - Total - Moyenne - Rang - Top 5</p>"+card.innerHTML+"<script>window.onload=function(){window.print()}<\/script></body></html>");w.document.close()}
 render();
+</script> 
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
