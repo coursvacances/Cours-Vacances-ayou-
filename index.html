@@ -227,8 +227,8 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <div id="tab-bureau-encadrants" class="tab"><div class="card"><h3>👨‍🏫 Base des encadrants - Total : <span id="encTotal">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Email</th><th>Diplome</th><th>Option</th><th>EPP</th><th>Classe</th></tr></thead><tbody id="tbodyEncadrants"></tbody></table><br><button class="btn" onclick="printEncadrants()">🖨️ Imprimer</button></div></div>
 <div id="tab-bureau-paiements" class="tab"><div class="card"><h3>💰 Paiement - Total : <span id="sumTotal">0</span> | Payé : <span id="sumPaye">0</span> | Reste : <span id="sumReste">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyPaiement"></tbody></table><br><button class="btn" onclick="printPaiement()">🖨️ Imprimer</button></div><div class="card"><h3>Corriger un paiement</h3><select id="payEleve"></select><input id="payTotal" type="number" placeholder="Total a payer"><input id="payPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="updatePaiement()">Corriger</button></div></div>
 <div id="tab-bureau-primaire" class="tab"><div class="card"><h3>📘 Fichier Primaire</h3><p class="small">Un tableau par EPP et par classe. Top 5 automatique.</p><div id="primTables"></div></div></div>
-<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Moyennes par Classe - Secondaire (6e en Tle) - BUREAU SEUL</h3><p class="small">7 tableaux : un par classe. Seules les matières où le prof a mis une note sont comptées. Ex : en 6e sans Espagnol / Philo, on divise par 5.</p><div id="secParClasse"></div></div></div>
-<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Les 5 Premiers par Classe - Récapitulatif - BUREAU SEUL</h3><p class="small">Nom, Prénom, Moyenne et Rang des 5 premiers de chaque classe : CI à CM2 de chaque EPP + 6e à Tle.</p><div id="top5Recap"></div></div></div>
+<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Moyennes par Classe - Secondaire (6e en Tle) - BUREAU SEUL</h3><p class="small">Un tableau par classe et par série. Ex : 6e, 5e, 4e, 3e, 2nde AB, 2nde D, 1ère A, 1ère B, 1ère D, 1ère AB, Tle A, Tle B, Tle D, Tle AB. Seules les matières avec note sont comptées. Pas de colonne EPP à partir de 6e.</p><div id="secParClasse"></div></div></div>
+<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Les 5 Premiers par Classe - Récapitulatif - BUREAU SEUL</h3><p class="small">D'abord le grand tableau récapitulatif de TOUS les 5 premiers ensemble de CI à Tle, puis le détail par classe. Pas de colonne EPP à partir de 6e.</p><div id="top5Recap"></div></div></div>
 <div id="tab-prof-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Encadrant</h3><div class="profile" id="profileInfos"></div><div id="validationStatut" style="margin-top:10px"></div><br><button class="btn" onclick="openEditProfile()">✏️ Modifier mes infos</button></div></div>
 <div id="tab-prof-classe" class="tab"><div class="card"><h3>📚 Ma Classe - <span id="profClasseLabel"></span></h3><div id="saisieSec"><label class="small">Élève</label><select id="noteEleve"></select><label class="small">Matière</label><select id="noteMatiere"><option>Franc</option><option>Angl</option><option>Espa</option><option>Philo</option><option>SVT</option><option>PCT</option><option>Maths</option></select><div class="flex"><input id="noteI1" type="number" placeholder="Interro 1"><input id="noteI2" type="number" placeholder="Interro 2"><input id="noteDev" type="number" placeholder="Devoir"></div><button class="btn" onclick="addNoteSec()">Enregistrer la note</button></div><div id="saisiePrim"><label class="small">Élève</label><select id="noteElevePrim"></select><div class="flex"><input id="primExp" type="number" placeholder="Exp Ecrite"><input id="primLecture" type="number" placeholder="Lecture"><input id="primMaths" type="number" placeholder="Maths"></div><button class="btn" onclick="addNotePrim()">Enregistrer la note</button></div><br><div id="profTables"></div></div></div>
 </div>
@@ -265,7 +265,9 @@ var profs=loadData("ayou_profs",[]);
 var bureauAcc=loadData("ayou_bureau",null);
 var pfAcc=loadData("ayou_pointfocal",null);
 if(!pfAcc){ pfAcc={nom:"TOGLA",prenom:"Igor",email:"toglaigor5@gmail.com",tel:"",pass:"12345"}; saveData("ayou_pointfocal",pfAcc); }
-var PRIMAIRE=["CI","CP","CE1","CE2","CM1","CM2"];var SECONDAIRE=["6e","5e","4e","3e","2nde","1ere","Tle"];var MATIERES=["Franc","Angl","Espa","Philo","SVT","PCT","Maths"];var DIPLOMES=["BEPC","BAC","CEAP","Licence","Master","CAP","Autre"];
+var PRIMAIRE=["CI","CP","CE1","CE2","CM1","CM2"];
+var SECONDAIRE=["6e","5e","4e","3e","2nde AB","2nde D","1ere A","1ere B","1ere D","1ere AB","Tle A","Tle B","Tle D","Tle AB"];
+var MATIERES=["Franc","Angl","Espa","Philo","SVT","PCT","Maths"];var DIPLOMES=["BEPC","BAC","CEAP","Licence","Master","CAP","Autre"];
 function classesFor(e){if(e==="EPP AYOU CENTRE")return PRIMAIRE.concat(SECONDAIRE);return PRIMAIRE}
 function shortEPP(e){if(e==="EPP AYOU CENTRE")return "AYOU CENTRE";if(e==="EPP GBEOVA")return "GBEOVA";if(e==="EPP AHOTA")return "AHOTA";return e}
 function shortOption(o){if(o==="Primaire")return "Prim.";if(o==="Secondaire")return "Sec.";return o}
@@ -334,7 +336,6 @@ function saveBureauProfile(){if(!bureauAcc)return;bureauAcc.nom=document.getElem
 function addEleve(){var nom=document.getElementById("elNom").value.trim();var prenom=document.getElementById("elPrenom").value.trim();var sexe=document.getElementById("elSexe").value;var ecole=document.getElementById("elEcole").value;var classe=document.getElementById("elClasse").value;var total=parseFloat(document.getElementById("elTotal").value||0);var paye=parseFloat(document.getElementById("elPaye").value||0);if(!nom||!prenom){alert("Remplis nom et prenom");return}eleves.push({nom:nom,prenom:prenom,sexe:sexe,ecole:ecole,classe:classe,total:total,paye:paye,notes:{},prim:{exp:0,lecture:0,maths:0}});save();render();alert("Eleve inscrit !");document.getElementById("elNom").value="";document.getElementById("elPrenom").value="";document.getElementById("elTotal").value="";document.getElementById("elPaye").value=""}
 function openEditEleve(i){editEleveIndex=i;var e=eleves[i];document.getElementById("editElNom").value=e.nom;document.getElementById("editElPrenom").value=e.prenom;document.getElementById("editElSexe").value=e.sexe;document.getElementById("editElEcole").value=e.ecole;updateClasses("editElEcole","editElClasse");document.getElementById("editElClasse").value=e.classe;document.getElementById("editElTotal").value=e.total;document.getElementById("editElPaye").value=e.paye;openModal("editEleveModal")}
 function saveEleveEdit(){if(editEleveIndex<0)return;var e=eleves[editEleveIndex];e.nom=document.getElementById("editElNom").value.trim();e.prenom=document.getElementById("editElPrenom").value.trim();e.sexe=document.getElementById("editElSexe").value;e.ecole=document.getElementById("editElEcole").value;e.classe=document.getElementById("editElClasse").value;e.total=parseFloat(document.getElementById("editElTotal").value||0);e.paye=parseFloat(document.getElementById("editElPaye").value||0);save();closeModal("editEleveModal");alert("Eleve modifie !");render()}
-// --- REGLE MOYENNE SECONDAIRE : on ne compte QUE les matieres ou il y a une note ---
 function calcSec(e){
   var tot=0; var nb=0;
   for(var i=0;i<MATIERES.length;i++){
@@ -376,26 +377,49 @@ zone.innerHTML+=h;
 }
 function renderTop5Recap(){
 var zone=document.getElementById("top5Recap"); if(!zone) return; zone.innerHTML="";
+var allTop=[];
 var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];
+// --- GRAND TABLEAU RECAPITULATIF DE TOUS LES 5 PREMIERS ENSEMBLE CI -> Tle ---
 for(var ei=0;ei<epps.length;ei++){
 for(var pj=0;pj<PRIMAIRE.length;pj++){
 var ecole=epps[ei]; var classe=PRIMAIRE[pj];
 var list=eleves.filter(function(e){return e.ecole===ecole&&e.classe===classe});
 var ranked=rangList(list,calcPrim); var top=ranked.slice(0,5);
-var h='<div class="eppTitle">'+shortEPP(ecole)+' - '+classe+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
-if(top.length===0){h+="<tr><td colspan='7'>Aucun eleve pour le moment.</td></tr>";}
-for(var i=0;i<top.length;i++){var r=top[i];var e=r.e;h+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h+="</tbody></table><br>";
-zone.innerHTML+=h;
+for(var k=0;k<top.length;k++){ allTop.push({e:top[k].e, moy:top[k].moy, rang:top[k].rang, classeLabel: classe+" - "+shortEPP(ecole), isPrim:true}); }
 }
 }
 for(var si=0;si<SECONDAIRE.length;si++){
 var classe2=SECONDAIRE[si];
 var list2=eleves.filter(function(e){return e.classe===classe2});
 var ranked2=rangList(list2,calcSec); var top2=ranked2.slice(0,5);
-var h2='<div class="eppTitle">SECONDAIRE - '+classe2+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
-if(top2.length===0){h2+="<tr><td colspan='7'>Aucun eleve pour le moment.</td></tr>";}
-for(var i=0;i<top2.length;i++){var r=top2[i];var e=top2[i].e;h2+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
+for(var k2=0;k2<top2.length;k2++){ allTop.push({e:top2[k2].e, moy:top2[k2].moy, rang:top2[k2].rang, classeLabel: classe2, isPrim:false}); }
+}
+var grand='<div class="eppTitle">📋 TABLEAU RECAPITULATIF GENERAL - TOUS LES 5 PREMIERS ENSEMBLE (CI à Tle)</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
+if(allTop.length===0){grand+="<tr><td colspan='6'>Aucun eleve pour le moment.</td></tr>";}
+for(var i=0;i<allTop.length;i++){var a=allTop[i];grand+="<tr class='top5'><td>"+a.e.nom+"</td><td>"+a.e.prenom+"</td><td>"+shortSexe(a.e.sexe)+"</td><td>"+a.classeLabel+"</td><td>"+a.moy.toFixed(2)+"</td><td>"+a.rang+"</td></tr>";}
+grand+="</tbody></table><br><hr><br>";
+zone.innerHTML+=grand;
+// --- DETAIL PAR CLASSE PRIMAIRE (avec EPP) ---
+for(var ei2=0;ei2<epps.length;ei2++){
+for(var pj2=0;pj2<PRIMAIRE.length;pj2++){
+var ecole2=epps[ei2]; var classeP=PRIMAIRE[pj2];
+var listP=eleves.filter(function(e){return e.ecole===ecole2&&e.classe===classeP});
+var rankedP=rangList(listP,calcPrim); var topP=rankedP.slice(0,5);
+var h='<div class="eppTitle">'+shortEPP(ecole2)+' - '+classeP+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
+if(topP.length===0){h+="<tr><td colspan='7'>Aucun eleve pour le moment.</td></tr>";}
+for(var i=0;i<topP.length;i++){var r=topP[i];var e=r.e;h+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
+h+="</tbody></table><br>";
+zone.innerHTML+=h;
+}
+}
+// --- DETAIL PAR CLASSE SECONDAIRE (SANS EPP) ---
+for(var si2=0;si2<SECONDAIRE.length;si2++){
+var classeS=SECONDAIRE[si2];
+var listS=eleves.filter(function(e){return e.classe===classeS});
+var rankedS=rangList(listS,calcSec); var topS=rankedS.slice(0,5);
+var h2='<div class="eppTitle">SECONDAIRE - '+classeS+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
+if(topS.length===0){h2+="<tr><td colspan='6'>Aucun eleve pour le moment.</td></tr>";}
+for(var i=0;i<topS.length;i++){var r=topS[i];var e=topS[i].e;h2+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
 h2+="</tbody></table><br>";
 zone.innerHTML+=h2;
 }
