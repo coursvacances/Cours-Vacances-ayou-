@@ -83,6 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 .flag-red{background:#E8112D;width:28%}
 .btn-reset{background:#7c3aed;color:#fff;border:0;padding:7px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
 .tigor-badge{position:fixed;right:0;bottom:18px;z-index:999;background:#0f3d2e;color:#ffcc00;border:2px solid #ffcc00;border-right:0;border-radius:12px 0 0 12px;padding:9px 8px;font-weight:900;font-size:11px;letter-spacing:0.5px;white-space:nowrap;box-shadow:-2px 2px 8px rgba(0,0,0,.25)}
+.btn-print{background:#0f3d2e;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -213,24 +214,26 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <button data-tab="tab-bureau-primaire" onclick="showTab('tab-bureau-primaire',this)">📘 Fichier Primaire</button>
 <button data-tab="tab-bureau-secondaire" onclick="showTab('tab-bureau-secondaire',this)">📗 Moyennes par Classe (6e - Tle)</button>
 <button data-tab="tab-bureau-general" onclick="showTab('tab-bureau-general',this)">🏆 Les 5 Premiers par Classe</button>
+<button data-tab="tab-bureau-recap" onclick="showTab('tab-bureau-recap',this)">📋 Tableau Récapitulatif Général - Tous les 5 Premiers (CI à Tle)</button>
 </div>
 <div id="menuProf" class="menu noPrint" style="display:none">
 <button data-tab="tab-prof-infos" onclick="showTab('tab-prof-infos',this)">👤 Mes Informations</button>
 <button data-tab="tab-prof-classe" onclick="showTab('tab-prof-classe',this)">📚 Ma Classe - Notes</button>
 </div>
-<div id="tab-pf-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Point Focal</h3><div class="profile" id="pfInfos"></div><br><button class="btn" onclick="openEditPF()">✏️ Modifier mes infos</button></div></div>
-<div id="tab-pf-comptes" class="tab"><div class="card"><h3>Compte Bureau</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Email</th><th>Tel</th><th>Action</th></tr></thead><tbody id="tbodyPFBureau"></tbody></table></div><div class="card"><h3>Tous les Encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Email</th><th>Tel</th><th>EPP</th><th>Classe</th><th>Action</th></tr></thead><tbody id="tbodyPFProfs"></tbody></table></div></div>
+<div id="tab-pf-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Point Focal</h3><div class="profile" id="pfInfos"></div><br><button class="btn" onclick="openEditPF()">✏️ Modifier mes infos</button></div><div class="card"><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer mes informations</button></div></div>
+<div id="tab-pf-comptes" class="tab"><div class="card"><h3>Compte Bureau</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Email</th><th>Tel</th><th>Action</th></tr></thead><tbody id="tbodyPFBureau"></tbody></table></div><div class="card"><h3>Tous les Encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Email</th><th>Tel</th><th>EPP</th><th>Classe</th><th>Action</th></tr></thead><tbody id="tbodyPFProfs"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer tous les comptes</button></div></div>
 <div id="tab-pf-maintenance" class="tab"><div class="card"><h3>🚧 Maintenance</h3><p id="maintStatus" class="maint-status">État : 🟢 Plateforme OUVERTE</p><button class="btn-maint-on" id="btnMaint" onclick="toggleMaintenance()">🚧 METTRE EN MAINTENANCE</button></div></div>
-<div id="tab-bureau-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Bureau</h3><div class="profile" id="bureauInfos"></div><br><button class="btn" onclick="openEditBureau()">✏️ Modifier mes infos</button></div></div>
-<div id="tab-bureau-inscription" class="tab"><div class="card"><h3>📝 Inscription des élèves</h3><input id="elNom" placeholder="Nom"><input id="elPrenom" placeholder="Prenom"><select id="elSexe"><option>Garcon</option><option>Fille</option></select><select id="elEcole" onchange="updateClasses('elEcole','elClasse')"><option>EPP AYOU CENTRE</option><option>EPP GBEOVA</option><option>EPP AHOTA</option></select><select id="elClasse"></select><input id="elTotal" type="number" placeholder="Total a payer"><input id="elPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="addEleve()">Inscrire l'élève</button></div><div class="card"><h3>Liste des élèves inscrits</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyElevesBureau"></tbody></table></div></div>
-<div id="tab-bureau-validations" class="tab"><div class="card"><h3>✅ Validation des choix des encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Statut</th><th>Action</th></tr></thead><tbody id="tbodyValidations"></tbody></table></div></div>
-<div id="tab-bureau-encadrants" class="tab"><div class="card"><h3>👨‍🏫 Base des encadrants - Total : <span id="encTotal">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Email</th><th>Diplome</th><th>Option</th><th>EPP</th><th>Classe</th></tr></thead><tbody id="tbodyEncadrants"></tbody></table><br><button class="btn" onclick="printEncadrants()">🖨️ Imprimer</button></div></div>
-<div id="tab-bureau-paiements" class="tab"><div class="card"><h3>💰 Paiement - Total : <span id="sumTotal">0</span> | Payé : <span id="sumPaye">0</span> | Reste : <span id="sumReste">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyPaiement"></tbody></table><br><button class="btn" onclick="printPaiement()">🖨️ Imprimer</button></div><div class="card"><h3>Corriger un paiement</h3><select id="payEleve"></select><input id="payTotal" type="number" placeholder="Total a payer"><input id="payPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="updatePaiement()">Corriger</button></div></div>
-<div id="tab-bureau-primaire" class="tab"><div class="card"><h3>📘 Fichier Primaire</h3><p class="small">Un tableau par EPP et par classe. Top 5 automatique.</p><div id="primTables"></div></div></div>
-<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Moyennes par Classe - Secondaire (6e en Tle) - BUREAU SEUL</h3><p class="small">Un tableau par classe et par série. Ex : 6e, 5e, 4e, 3e, 2nde AB, 2nde D, 1ère A, 1ère B, 1ère D, 1ère AB, Tle A, Tle B, Tle D, Tle AB. Seules les matières avec note sont comptées. Pas de colonne EPP à partir de 6e.</p><div id="secParClasse"></div></div></div>
-<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Les 5 Premiers par Classe - Récapitulatif - BUREAU SEUL</h3><p class="small">D'abord le grand tableau récapitulatif de TOUS les 5 premiers ensemble de CI à Tle, puis le détail par classe. Pas de colonne EPP à partir de 6e.</p><div id="top5Recap"></div></div></div>
-<div id="tab-prof-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Encadrant</h3><div class="profile" id="profileInfos"></div><div id="validationStatut" style="margin-top:10px"></div><br><button class="btn" onclick="openEditProfile()">✏️ Modifier mes infos</button></div></div>
-<div id="tab-prof-classe" class="tab"><div class="card"><h3>📚 Ma Classe - <span id="profClasseLabel"></span></h3><div id="saisieSec"><label class="small">Élève</label><select id="noteEleve"></select><label class="small">Matière</label><select id="noteMatiere"><option>Franc</option><option>Angl</option><option>Espa</option><option>Philo</option><option>SVT</option><option>PCT</option><option>Maths</option></select><div class="flex"><input id="noteI1" type="number" placeholder="Interro 1"><input id="noteI2" type="number" placeholder="Interro 2"><input id="noteDev" type="number" placeholder="Devoir"></div><button class="btn" onclick="addNoteSec()">Enregistrer la note</button></div><div id="saisiePrim"><label class="small">Élève</label><select id="noteElevePrim"></select><div class="flex"><input id="primExp" type="number" placeholder="Exp Ecrite"><input id="primLecture" type="number" placeholder="Lecture"><input id="primMaths" type="number" placeholder="Maths"></div><button class="btn" onclick="addNotePrim()">Enregistrer la note</button></div><br><div id="profTables"></div></div></div>
+<div id="tab-bureau-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Bureau</h3><div class="profile" id="bureauInfos"></div><br><button class="btn" onclick="openEditBureau()">✏️ Modifier mes infos</button><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer mes informations</button></div></div>
+<div id="tab-bureau-inscription" class="tab"><div class="card"><h3>📝 Inscription des élèves</h3><input id="elNom" placeholder="Nom"><input id="elPrenom" placeholder="Prenom"><select id="elSexe"><option>Garcon</option><option>Fille</option></select><select id="elEcole" onchange="updateClasses('elEcole','elClasse')"><option>EPP AYOU CENTRE</option><option>EPP GBEOVA</option><option>EPP AHOTA</option></select><select id="elClasse"></select><input id="elTotal" type="number" placeholder="Total a payer"><input id="elPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="addEleve()">Inscrire l'élève</button></div><div class="card"><h3>Liste des élèves inscrits</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyElevesBureau"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer la liste des élèves inscrits</button></div></div>
+<div id="tab-bureau-validations" class="tab"><div class="card"><h3>✅ Validation des choix des encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Statut</th><th>Action</th></tr></thead><tbody id="tbodyValidations"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer les validations</button></div></div>
+<div id="tab-bureau-encadrants" class="tab"><div class="card"><h3>👨‍🏫 Base des encadrants - Total : <span id="encTotal">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Email</th><th>Diplome</th><th>Option</th><th>EPP</th><th>Classe</th></tr></thead><tbody id="tbodyEncadrants"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer la base des encadrants</button></div></div>
+<div id="tab-bureau-paiements" class="tab"><div class="card"><h3>💰 Paiement - Total : <span id="sumTotal">0</span> | Payé : <span id="sumPaye">0</span> | Reste : <span id="sumReste">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyPaiement"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer les paiements</button></div><div class="card"><h3>Corriger un paiement</h3><select id="payEleve"></select><input id="payTotal" type="number" placeholder="Total a payer"><input id="payPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="updatePaiement()">Corriger</button></div></div>
+<div id="tab-bureau-primaire" class="tab"><div class="card"><h3>📘 Fichier Primaire</h3><p class="small">Un tableau par EPP et par classe. Top 5 automatique. Chaque tableau a son bouton Imprimer.</p><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer tout le fichier Primaire</button><div id="primTables"></div></div></div>
+<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Moyennes par Classe - Secondaire (6e en Tle) - BUREAU SEUL</h3><p class="small">Un tableau par classe et par série. Chaque tableau a son bouton Imprimer. Seules les matières avec note sont comptées. Pas de colonne EPP à partir de 6e.</p><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer toutes les moyennes Secondaire</button><div id="secParClasse"></div></div></div>
+<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Les 5 Premiers par Classe - Détail par Classe - BUREAU SEUL</h3><p class="small">Le détail par classe seulement. Chaque tableau a son bouton Imprimer. Pour le grand tableau de tous ensemble, cliquez sur la rubrique Tableau Récapitulatif Général. Pas de colonne EPP à partir de 6e.</p><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer tous les 5 Premiers par Classe</button><div id="top5Recap"></div></div></div>
+<div id="tab-bureau-recap" class="tab"><div class="card"><h3>📋 Tableau Récapitulatif Général - Tous les 5 Premiers Ensemble (CI à Tle) - BUREAU SEUL</h3><p class="small">Un seul tableau avec tous les 5 premiers de toutes les classes ensemble, de CI à Tle.</p><div id="grandRecap"></div><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer le tableau récapitulatif</button></div></div>
+<div id="tab-prof-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Encadrant</h3><div class="profile" id="profileInfos"></div><div id="validationStatut" style="margin-top:10px"></div><br><button class="btn" onclick="openEditProfile()">✏️ Modifier mes infos</button><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer mes informations</button></div></div>
+<div id="tab-prof-classe" class="tab"><div class="card"><h3>📚 Ma Classe - <span id="profClasseLabel"></span></h3><div id="saisieSec"><label class="small">Élève</label><select id="noteEleve"></select><label class="small">Matière</label><select id="noteMatiere"><option>Franc</option><option>Angl</option><option>Espa</option><option>Philo</option><option>SVT</option><option>PCT</option><option>Maths</option></select><div class="flex"><input id="noteI1" type="number" placeholder="Interro 1"><input id="noteI2" type="number" placeholder="Interro 2"><input id="noteDev" type="number" placeholder="Devoir"></div><button class="btn" onclick="addNoteSec()">Enregistrer la note</button></div><div id="saisiePrim"><label class="small">Élève</label><select id="noteElevePrim"></select><div class="flex"><input id="primExp" type="number" placeholder="Exp Ecrite"><input id="primLecture" type="number" placeholder="Lecture"><input id="primMaths" type="number" placeholder="Maths"></div><button class="btn" onclick="addNotePrim()">Enregistrer la note</button></div><br><div id="profTables"></div><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer ma classe</button></div></div>
 </div>
 </div>
 <script>
@@ -358,7 +361,7 @@ var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];
 var zone=document.getElementById("primTables"); if(!zone) return; zone.innerHTML="";
 for(var i=0;i<epps.length;i++){ for(var j=0;j<PRIMAIRE.length;j++){
 var ecole=epps[i]; var classe=PRIMAIRE[j]; var code=eppCode(ecole);
-zone.innerHTML+='<div class="eppTitle">'+ecole+' - '+classe+'</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-'+code+'-'+classe+'"></tbody></table><br><button class="btn" onclick="printPrim(\'primTables\',\''+ecole+' - '+classe+'\')">🖨️ Imprimer '+ecole+' - '+classe+'</button>';
+zone.innerHTML+='<div class="eppTitle">'+ecole+' - '+classe+'</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-'+code+'-'+classe+'"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer '+ecole+' - '+classe+'</button>';
 }}
 for(var i=0;i<epps.length;i++)for(var j=0;j<PRIMAIRE.length;j++)renderPrimOne(epps[i],PRIMAIRE[j]);
 }
@@ -371,35 +374,37 @@ var ranked=rangList(list,calcSec);
 var h='<div class="eppTitle">CLASSE DE '+classe+' - Moyennes par Classe</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Franc</th><th>Angl</th><th>Espa</th><th>Philo</th><th>SVT</th><th>PCT</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th></tr></thead><tbody>';
 if(ranked.length===0){h+="<tr><td colspan='13'>Aucun eleve dans cette classe pour le moment.</td></tr>";}
 for(var i=0;i<ranked.length;i++){var r=ranked[i];var e=r.e;h+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td>";for(var m=0;m<MATIERES.length;m++){var n=e.notes[MATIERES[m]];var has=(n && (n.i1||n.i2||n.dev));h+="<td>"+(has?(((n.i1||0)+(n.i2||0)+(n.dev||0)*2)/4).toFixed(2):"-")+"</td>"}h+="<td>"+r.total.toFixed(2)+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h+="</tbody></table><br>";
+h+="</tbody></table><br><button class='btn-print noPrint' onclick='window.print()'>🖨️ Imprimer "+classe+"</button><br><br>";
 zone.innerHTML+=h;
 }
 }
-function renderTop5Recap(){
-var zone=document.getElementById("top5Recap"); if(!zone) return; zone.innerHTML="";
+function renderGrandRecap(){
+var zone=document.getElementById("grandRecap"); if(!zone) return;
 var allTop=[];
 var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];
-// --- GRAND TABLEAU RECAPITULATIF DE TOUS LES 5 PREMIERS ENSEMBLE CI -> Tle ---
 for(var ei=0;ei<epps.length;ei++){
 for(var pj=0;pj<PRIMAIRE.length;pj++){
 var ecole=epps[ei]; var classe=PRIMAIRE[pj];
 var list=eleves.filter(function(e){return e.ecole===ecole&&e.classe===classe});
 var ranked=rangList(list,calcPrim); var top=ranked.slice(0,5);
-for(var k=0;k<top.length;k++){ allTop.push({e:top[k].e, moy:top[k].moy, rang:top[k].rang, classeLabel: classe+" - "+shortEPP(ecole), isPrim:true}); }
+for(var k=0;k<top.length;k++){ allTop.push({e:top[k].e, moy:top[k].moy, rang:top[k].rang, classeLabel: classe+" - "+shortEPP(ecole)}); }
 }
 }
 for(var si=0;si<SECONDAIRE.length;si++){
 var classe2=SECONDAIRE[si];
 var list2=eleves.filter(function(e){return e.classe===classe2});
 var ranked2=rangList(list2,calcSec); var top2=ranked2.slice(0,5);
-for(var k2=0;k2<top2.length;k2++){ allTop.push({e:top2[k2].e, moy:top2[k2].moy, rang:top2[k2].rang, classeLabel: classe2, isPrim:false}); }
+for(var k2=0;k2<top2.length;k2++){ allTop.push({e:top2[k2].e, moy:top2[k2].moy, rang:top2[k2].rang, classeLabel: classe2}); }
 }
-var grand='<div class="eppTitle">📋 TABLEAU RECAPITULATIF GENERAL - TOUS LES 5 PREMIERS ENSEMBLE (CI à Tle)</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
+var grand='<table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
 if(allTop.length===0){grand+="<tr><td colspan='6'>Aucun eleve pour le moment.</td></tr>";}
 for(var i=0;i<allTop.length;i++){var a=allTop[i];grand+="<tr class='top5'><td>"+a.e.nom+"</td><td>"+a.e.prenom+"</td><td>"+shortSexe(a.e.sexe)+"</td><td>"+a.classeLabel+"</td><td>"+a.moy.toFixed(2)+"</td><td>"+a.rang+"</td></tr>";}
-grand+="</tbody></table><br><hr><br>";
-zone.innerHTML+=grand;
-// --- DETAIL PAR CLASSE PRIMAIRE (avec EPP) ---
+grand+="</tbody></table>";
+zone.innerHTML=grand;
+}
+function renderTop5Recap(){
+var zone=document.getElementById("top5Recap"); if(!zone) return; zone.innerHTML="";
+var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];
 for(var ei2=0;ei2<epps.length;ei2++){
 for(var pj2=0;pj2<PRIMAIRE.length;pj2++){
 var ecole2=epps[ei2]; var classeP=PRIMAIRE[pj2];
@@ -408,11 +413,10 @@ var rankedP=rangList(listP,calcPrim); var topP=rankedP.slice(0,5);
 var h='<div class="eppTitle">'+shortEPP(ecole2)+' - '+classeP+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
 if(topP.length===0){h+="<tr><td colspan='7'>Aucun eleve pour le moment.</td></tr>";}
 for(var i=0;i<topP.length;i++){var r=topP[i];var e=r.e;h+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h+="</tbody></table><br>";
+h+="</tbody></table><br><button class='btn-print noPrint' onclick='window.print()'>🖨️ Imprimer "+shortEPP(ecole2)+" - "+classeP+"</button><br><br>";
 zone.innerHTML+=h;
 }
 }
-// --- DETAIL PAR CLASSE SECONDAIRE (SANS EPP) ---
 for(var si2=0;si2<SECONDAIRE.length;si2++){
 var classeS=SECONDAIRE[si2];
 var listS=eleves.filter(function(e){return e.classe===classeS});
@@ -420,7 +424,7 @@ var rankedS=rangList(listS,calcSec); var topS=rankedS.slice(0,5);
 var h2='<div class="eppTitle">SECONDAIRE - '+classeS+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
 if(topS.length===0){h2+="<tr><td colspan='6'>Aucun eleve pour le moment.</td></tr>";}
 for(var i=0;i<topS.length;i++){var r=topS[i];var e=topS[i].e;h2+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h2+="</tbody></table><br>";
+h2+="</tbody></table><br><button class='btn-print noPrint' onclick='window.print()'>🖨️ Imprimer "+classeS+"</button><br><br>";
 zone.innerHTML+=h2;
 }
 }
@@ -456,6 +460,7 @@ var tb2=document.getElementById("tbodyElevesBureau");if(tb2){tb2.innerHTML="";fo
 var ps=document.getElementById("payEleve");if(ps){ps.innerHTML="";for(var i=0;i<eleves.length;i++){var o=document.createElement("option");o.value=i;o.text=eleves[i].nom+" "+eleves[i].prenom+" - "+eleves[i].classe;ps.add(o)}}
 renderSecParClasse();
 renderTop5Recap();
+renderGrandRecap();
 renderAllPrim();
 if(currentRole==="PROF"&&currentProf){
 document.getElementById("profClasseLabel").innerText=currentProf.ecole+" - "+currentProf.classe;
