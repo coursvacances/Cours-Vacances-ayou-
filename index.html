@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head> 
   <link rel="manifest" href="manifest.json"> 
- <link rel="icon" href="IMG-20261208-WA0940.jpg"> 
+ <link rel="icon" href="IMG-20261212-WA5314.jpg"> 
+ <link rel="apple-touch-icon" href="IMG-20261212-WA5314.jpg">
 <meta name="theme-color" content="#008751">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -210,123 +210,29 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <button data-tab="tab-bureau-paiements" onclick="showTab('tab-bureau-paiements',this)">💰 Paiement</button>
 <button data-tab="tab-bureau-primaire" onclick="showTab('tab-bureau-primaire',this)">📘 Fichier Primaire</button>
 <button data-tab="tab-bureau-secondaire" onclick="showTab('tab-bureau-secondaire',this)">📗 Fichier Secondaire</button>
+<button data-tab="tab-bureau-general" onclick="showTab('tab-bureau-general',this)">🏆 Classement General Secondaire</button>
 </div>
 <div id="menuProf" class="menu noPrint" style="display:none">
 <button data-tab="tab-prof-infos" onclick="showTab('tab-prof-infos',this)">👤 Mes Informations</button>
-<button data-tab="tab-prof-eleves" onclick="showTab('tab-prof-eleves',this)">👨‍🎓 Mes Élèves</button>
-<button data-tab="tab-prof-notes" onclick="showTab('tab-prof-notes',this)">✏️ Importation des notes et calcul des moyennes</button>
+<button data-tab="tab-prof-classe" onclick="showTab('tab-prof-classe',this)">📚 Ma Classe - Notes</button>
 </div>
-<div id="tab-pf-infos" class="tab">
-<div class="card profile"><h3>Mes Informations - Point Focal</h3><p id="pfInfos" style="line-height:1.8"></p><button class="btn btn3" style="width:auto;padding:10px 16px" onclick="openEditPF()">✏️ Modifier mes informations</button><p class="small" style="margin-top:10px">Tu peux changer ton nom, prénom, téléphone, email et mot de passe. Si tu changes ton email ou mot de passe, tu te connecteras avec le nouveau la prochaine fois.</p></div>
-</div>
-<div id="tab-pf-comptes" class="tab">
-<div class="card"><h3>👥 Tous les comptes - Gérés par le Point Focal</h3><p class="small">Si le Bureau ou un Encadrant oublie son mot de passe, clique sur <b>Changer mot de passe</b> et donne-lui le nouveau.</p>
-<h4>Compte Bureau</h4><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th><th>Action</th></tr></thead><tbody id="tbodyPFBureau"></tbody></table></div>
-<h4 style="margin-top:16px">Comptes Encadrants</h4><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th><th>EPP</th><th>Classe</th><th>Action</th></tr></thead><tbody id="tbodyPFProfs"></tbody></table></div>
-</div>
-</div>
-<div id="tab-pf-maintenance" class="tab">
-<div class="card profile"><h3>🚧 Maintenance de la plateforme</h3><p id="maintStatus" class="maint-status">État : 🟢 Plateforme OUVERTE</p><button type="button" id="btnMaint" class="btn-maint-on" onclick="toggleMaintenance()">🚧 METTRE EN MAINTENANCE</button><p class="small" style="margin-top:8px">Seul le Point Focal gère la maintenance. Quand tu mets en maintenance, tout le monde voit le bandeau sur l'accueil, sauf toi le Point Focal. Le Bureau et les Encadrants ne peuvent pas se connecter pendant la maintenance.</p></div>
-</div>
-<div id="tab-bureau-infos" class="tab">
-<div class="card profile"><h3>Mes Informations - Bureau</h3><p id="bureauInfos" style="line-height:1.8"></p><button class="btn btn3" style="width:auto;padding:10px 16px" onclick="openEditBureau()">✏️ Modifier mes informations</button><p class="small" style="margin-top:10px">Si tu oublies ton mot de passe, demande au Point Focal de te donner un nouveau.</p></div>
-</div>
-<div id="tab-bureau-inscription" class="tab">
-<div class="card"><h3>Inscription des élèves</h3>
-<input id="elNom" placeholder="Nom"><input id="elPrenom" placeholder="Prenom">
-<select id="elSexe"><option>Garcon</option><option>Fille</option></select>
-<select id="elEcole" onchange="updateClasses('elEcole','elClasse')"><option>EPP AYOU CENTRE</option><option>EPP GBEOVA</option><option>EPP AHOTA</option></select>
-<select id="elClasse"></select>
-<input id="elTotal" type="number" placeholder="Total a payer (F)"><input id="elPaye" type="number" placeholder="Montant paye (F)">
-<div class="btn-inscrire-wrap"><button class="btn-inscrire" onclick="addEleve()">✅ INSCRIRE L'ELEVE</button></div></div>
-<div class="card"><h3>Liste des eleves inscrits - Modifier / Supprimer</h3><p class="small">Tu peux modifier le nom, prenom, sexe, EPP, classe et paiement de chaque eleve.</p><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Ecole</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyElevesBureau"></tbody></table></div></div>
-</div>
-<div id="tab-bureau-validations" class="tab">
-<div class="card"><h3>Validation des choix des encadrants</h3><p class="small">Si plusieurs encadrants choisissent le meme EPP / meme classe, le Bureau valide un seul et corrige les autres.</p><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Statut</th><th class="noPrint">Action</th></tr></thead><tbody id="tbodyValidations"></tbody></table></div></div>
-</div>
-<div id="tab-bureau-encadrants" class="tab">
-<div class="card"><h3>Base des encadrants - Format A4</h3><p><b>Total Encadrants : </b><span id="encTotal">0</span></p><button class="btn btn3 noPrint" onclick="printEncadrants()">Imprimer la liste des encadrants - A4</button><div style="overflow:auto"><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Email</th><th>Diplome</th><th>Option</th><th>EPP</th><th>Classe</th></tr></thead><tbody id="tbodyEncadrants"></tbody></table></div></div>
-</div>
-<div id="tab-bureau-paiements" class="tab">
-<div class="card"><h3>Paiement</h3><p><b>Total a payer : </b><span id="sumTotal">0</span> F | <b>Total paye : </b><span id="sumPaye">0</span> F | <b>Total reste : </b><span id="sumReste">0</span> F</p><button class="btn btn3 noPrint" onclick="printPaiement()">Imprimer la liste des paiements</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Ecole</th><th>Classe</th><th>Total a payer</th><th>Paye</th><th>Reste</th><th class="noPrint">Action</th></tr></thead><tbody id="tbodyPaiement"></tbody></table></div></div>
-<div class="card noPrint"><h3>Corriger paiement (Bureau seulement)</h3><select id="payEleve"></select><input id="payTotal" type="number" placeholder="Nouveau Total a payer"><input id="payPaye" type="number" placeholder="Nouveau Montant paye"><button class="btn btn3" onclick="updatePaiement()">Corriger le paiement</button></div>
-</div>
-<div id="tab-bureau-secondaire" class="tab">
-<div class="card"><h3>Fichier Secondaire - Notes / Moyennes - Bureau voit tout, ne saisit rien</h3>
-<h4>Tableau 1 - Notes par Matiere - Secondaire seul</h4>
-<label>Filtrer par classe secondaire :</label><select id="filterClasseSec" onchange="render()"><option value="">Toutes</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>1ere</option><option>Tle</option></select>
-<div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Franc</th><th>Angl</th><th>Espa</th><th>Philo</th><th>SVT</th><th>PCT</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody id="tbodyMatieres"></tbody></table></div>
-<h4>Tableau 2 - Calcul General - Secondaire - Avec Top 5 par classe</h4><div id="top5Zone"></div>
-<div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Ecole</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyGeneral"></tbody></table></div>
-<button class="btn btn3 noPrint" onclick="window.print()">Imprimer les moyennes</button></div>
-</div>
-<div id="tab-bureau-primaire" class="tab">
-<div class="card"><h3>Fichier Primaire - Calcul des Moyennes - Bureau</h3><p class="small">Chaque classe de chaque EPP a SON tableau a part. 18 tableaux au total. Le Rang et le Top 5 sont calcules dans chaque tableau seul, jamais melanges.</p></div>
-<div class="eppTitle"><h3 style="margin:0">EPP AYOU CENTRE - Primaire</h3></div>
-<div class="card" id="prim-AYOU-CI"><h4>Tableau Primaire - EPP AYOU CENTRE - CI - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AYOU-CI','EPP AYOU CENTRE - CI')">🖨️ Imprimer SEULEMENT ce tableau - AYOU CENTRE - CI</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AYOU-CI"></tbody></table></div></div>
-<div class="card" id="prim-AYOU-CP"><h4>Tableau Primaire - EPP AYOU CENTRE - CP - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AYOU-CP','EPP AYOU CENTRE - CP')">🖨️ Imprimer SEULEMENT ce tableau - AYOU CENTRE - CP</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AYOU-CP"></tbody></table></div></div>
-<div class="card" id="prim-AYOU-CE1"><h4>Tableau Primaire - EPP AYOU CENTRE - CE1 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AYOU-CE1','EPP AYOU CENTRE - CE1')">🖨️ Imprimer SEULEMENT ce tableau - AYOU CENTRE - CE1</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AYOU-CE1"></tbody></table></div></div>
-<div class="card" id="prim-AYOU-CE2"><h4>Tableau Primaire - EPP AYOU CENTRE - CE2 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AYOU-CE2','EPP AYOU CENTRE - CE2')">🖨️ Imprimer SEULEMENT ce tableau - AYOU CENTRE - CE2</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AYOU-CE2"></tbody></table></div></div>
-<div class="card" id="prim-AYOU-CM1"><h4>Tableau Primaire - EPP AYOU CENTRE - CM1 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AYOU-CM1','EPP AYOU CENTRE - CM1')">🖨️ Imprimer SEULEMENT ce tableau - AYOU CENTRE - CM1</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AYOU-CM1"></tbody></table></div></div>
-<div class="card" id="prim-AYOU-CM2"><h4>Tableau Primaire - EPP AYOU CENTRE - CM2 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AYOU-CM2','EPP AYOU CENTRE - CM2')">🖨️ Imprimer SEULEMENT ce tableau - AYOU CENTRE - CM2</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AYOU-CM2"></tbody></table></div></div>
-<div class="eppTitle"><h3 style="margin:0">EPP GBEOVA - Primaire</h3></div>
-<div class="card" id="prim-GBEOVA-CI"><h4>Tableau Primaire - EPP GBEOVA - CI - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-GBEOVA-CI','EPP GBEOVA - CI')">🖨️ Imprimer SEULEMENT ce tableau - GBEOVA - CI</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-GBEOVA-CI"></tbody></table></div></div>
-<div class="card" id="prim-GBEOVA-CP"><h4>Tableau Primaire - EPP GBEOVA - CP - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-GBEOVA-CP','EPP GBEOVA - CP')">🖨️ Imprimer SEULEMENT ce tableau - GBEOVA - CP</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-GBEOVA-CP"></tbody></table></div></div>
-<div class="card" id="prim-GBEOVA-CE1"><h4>Tableau Primaire - EPP GBEOVA - CE1 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-GBEOVA-CE1','EPP GBEOVA - CE1')">🖨️ Imprimer SEULEMENT ce tableau - GBEOVA - CE1</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-GBEOVA-CE1"></tbody></table></div></div>
-<div class="card" id="prim-GBEOVA-CE2"><h4>Tableau Primaire - EPP GBEOVA - CE2 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-GBEOVA-CE2','EPP GBEOVA - CE2')">🖨️ Imprimer SEULEMENT ce tableau - GBEOVA - CE2</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-GBEOVA-CE2"></tbody></table></div></div>
-<div class="card" id="prim-GBEOVA-CM1"><h4>Tableau Primaire - EPP GBEOVA - CM1 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-GBEOVA-CM1','EPP GBEOVA - CM1')">🖨️ Imprimer SEULEMENT ce tableau - GBEOVA - CM1</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-GBEOVA-CM1"></tbody></table></div></div>
-<div class="card" id="prim-GBEOVA-CM2"><h4>Tableau Primaire - EPP GBEOVA - CM2 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-GBEOVA-CM2','EPP GBEOVA - CM2')">🖨️ Imprimer SEULEMENT ce tableau - GBEOVA - CM2</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-GBEOVA-CM2"></tbody></table></div></div>
-<div class="eppTitle"><h3 style="margin:0">EPP AHOTA - Primaire</h3></div>
-<div class="card" id="prim-AHOTA-CI"><h4>Tableau Primaire - EPP AHOTA - CI - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AHOTA-CI','EPP AHOTA - CI')">🖨️ Imprimer SEULEMENT ce tableau - AHOTA - CI</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AHOTA-CI"></tbody></table></div></div>
-<div class="card" id="prim-AHOTA-CP"><h4>Tableau Primaire - EPP AHOTA - CP - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AHOTA-CP','EPP AHOTA - CP')">🖨️ Imprimer SEULEMENT ce tableau - AHOTA - CP</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AHOTA-CP"></tbody></table></div></div>
-<div class="card" id="prim-AHOTA-CE1"><h4>Tableau Primaire - EPP AHOTA - CE1 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AHOTA-CE1','EPP AHOTA - CE1')">🖨️ Imprimer SEULEMENT ce tableau - AHOTA - CE1</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AHOTA-CE1"></tbody></table></div></div>
-<div class="card" id="prim-AHOTA-CE2"><h4>Tableau Primaire - EPP AHOTA - CE2 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AHOTA-CE2','EPP AHOTA - CE2')">🖨️ Imprimer SEULEMENT ce tableau - AHOTA - CE2</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AHOTA-CE2"></tbody></table></div></div>
-<div class="card" id="prim-AHOTA-CM1"><h4>Tableau Primaire - EPP AHOTA - CM1 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AHOTA-CM1','EPP AHOTA - CM1')">🖨️ Imprimer SEULEMENT ce tableau - AHOTA - CM1</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AHOTA-CM1"></tbody></table></div></div>
-<div class="card" id="prim-AHOTA-CM2"><h4>Tableau Primaire - EPP AHOTA - CM2 - SEUL</h4><button class="btn btn3 noPrint" onclick="printPrim('prim-AHOTA-CM2','EPP AHOTA - CM2')">🖨️ Imprimer SEULEMENT ce tableau - AHOTA - CM2</button><div style="overflow:auto"><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moyenne</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-AHOTA-CM2"></tbody></table></div></div>
-</div>
-<div id="tab-prof-infos" class="tab">
-<div class="card profile"><h3>Mes Informations</h3><p id="profileInfos" style="line-height:1.7"></p><div id="validationStatut" style="margin-top:10px"></div><button class="btn btn3" style="width:auto;padding:10px 16px" onclick="openEditProfile()">✏️ Modifier mes informations</button><p class="small" style="margin-top:10px">Si tu oublies ton mot de passe, demande au Point Focal de te donner un nouveau.</p></div>
-</div>
-<div id="tab-prof-eleves" class="tab">
-<div class="card"><h3>Mes eleves - <span id="profClasseLabel"></span></h3><div id="profTables"></div></div>
-</div>
-<div id="tab-prof-notes" class="tab">
-<div class="card" id="saisieSec"><h3>Importation des notes et calcul des moyennes - Secondaire</h3><select id="noteEleve"></select><select id="noteMatiere"><option>Franc</option><option>Angl</option><option>Espa</option><option>Philo</option><option>SVT</option><option>PCT</option><option>Maths</option></select><div class="flex"><input id="noteI1" type="number" min="0" max="20" step="0.25" placeholder="Interro 1 /20"><input id="noteI2" type="number" min="0" max="20" step="0.25" placeholder="Interro 2 /20"><input id="noteDev" type="number" min="0" max="20" step="0.25" placeholder="Devoir /20"></div><button class="btn" onclick="addNoteSec()">Enregistrer - Calcul automatique</button></div>
-<div class="card" id="saisiePrim"><h3>Importation des notes et calcul des moyennes - Primaire</h3><select id="noteElevePrim"></select><div class="flex"><input id="primExp" type="number" min="0" max="20" step="0.25" placeholder="Exp Ecrite /20"><input id="primLecture" type="number" min="0" max="20" step="0.25" placeholder="Lecture /20"><input id="primMaths" type="number" min="0" max="20" step="0.25" placeholder="Maths /20"></div><button class="btn" onclick="addNotePrim()">Enregistrer - Calcul automatique</button></div>
-</div>
+<div id="tab-pf-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Point Focal</h3><div class="profile" id="pfInfos"></div><br><button class="btn" onclick="openEditPF()">✏️ Modifier mes infos</button></div></div>
+<div id="tab-pf-comptes" class="tab"><div class="card"><h3>Compte Bureau</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Email</th><th>Tel</th><th>Action</th></tr></thead><tbody id="tbodyPFBureau"></tbody></table></div><div class="card"><h3>Tous les Encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Email</th><th>Tel</th><th>EPP</th><th>Classe</th><th>Action</th></tr></thead><tbody id="tbodyPFProfs"></tbody></table></div></div>
+<div id="tab-pf-maintenance" class="tab"><div class="card"><h3>🚧 Maintenance</h3><p id="maintStatus" class="maint-status">État : 🟢 Plateforme OUVERTE</p><button class="btn-maint-on" id="btnMaint" onclick="toggleMaintenance()">🚧 METTRE EN MAINTENANCE</button></div></div>
+<div id="tab-bureau-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Bureau</h3><div class="profile" id="bureauInfos"></div><br><button class="btn" onclick="openEditBureau()">✏️ Modifier mes infos</button></div></div>
+<div id="tab-bureau-inscription" class="tab"><div class="card"><h3>📝 Inscription des élèves</h3><input id="elNom" placeholder="Nom"><input id="elPrenom" placeholder="Prenom"><select id="elSexe"><option>Garcon</option><option>Fille</option></select><select id="elEcole" onchange="updateClasses('elEcole','elClasse')"><option>EPP AYOU CENTRE</option><option>EPP GBEOVA</option><option>EPP AHOTA</option></select><select id="elClasse"></select><input id="elTotal" type="number" placeholder="Total a payer"><input id="elPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="addEleve()">Inscrire l'élève</button></div><div class="card"><h3>Liste des élèves inscrits</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyElevesBureau"></tbody></table></div></div>
+<div id="tab-bureau-validations" class="tab"><div class="card"><h3>✅ Validation des choix des encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Statut</th><th>Action</th></tr></thead><tbody id="tbodyValidations"></tbody></table></div></div>
+<div id="tab-bureau-encadrants" class="tab"><div class="card"><h3>👨‍🏫 Base des encadrants - Total : <span id="encTotal">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Email</th><th>Diplome</th><th>Option</th><th>EPP</th><th>Classe</th></tr></thead><tbody id="tbodyEncadrants"></tbody></table><br><button class="btn" onclick="printEncadrants()">🖨️ Imprimer</button></div></div>
+<div id="tab-bureau-paiements" class="tab"><div class="card"><h3>💰 Paiement - Total : <span id="sumTotal">0</span> | Payé : <span id="sumPaye">0</span> | Reste : <span id="sumReste">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyPaiement"></tbody></table><br><button class="btn" onclick="printPaiement()">🖨️ Imprimer</button></div><div class="card"><h3>Corriger un paiement</h3><select id="payEleve"></select><input id="payTotal" type="number" placeholder="Total a payer"><input id="payPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="updatePaiement()">Corriger</button></div></div>
+<div id="tab-bureau-primaire" class="tab"><div class="card"><h3>📘 Fichier Primaire</h3><p class="small">Un tableau par EPP et par classe. Top 5 automatique.</p><div id="primTables"></div></div></div>
+<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Fichier Secondaire - Matières</h3><label class="small">Filtrer par classe</label><select id="filterClasseSec" onchange="render()"><option value="">Toutes les classes</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>1ere</option><option>Tle</option></select><div id="top5Zone"></div><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Franc</th><th>Angl</th><th>Espa</th><th>Philo</th><th>SVT</th><th>PCT</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th></tr></thead><tbody id="tbodyMatieres"></tbody></table></div></div>
+<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Classement General Secondaire</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>EPP</th><th>Total</th><th>Moy</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyGeneral"></tbody></table></div></div>
+<div id="tab-prof-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Encadrant</h3><div class="profile" id="profileInfos"></div><div id="validationStatut" style="margin-top:10px"></div><br><button class="btn" onclick="openEditProfile()">✏️ Modifier mes infos</button></div></div>
+<div id="tab-prof-classe" class="tab"><div class="card"><h3>📚 Ma Classe - <span id="profClasseLabel"></span></h3><div id="saisieSec"><label class="small">Élève</label><select id="noteEleve"></select><label class="small">Matière</label><select id="noteMatiere"><option>Franc</option><option>Angl</option><option>Espa</option><option>Philo</option><option>SVT</option><option>PCT</option><option>Maths</option></select><div class="flex"><input id="noteI1" type="number" placeholder="Interro 1"><input id="noteI2" type="number" placeholder="Interro 2"><input id="noteDev" type="number" placeholder="Devoir"></div><button class="btn" onclick="addNoteSec()">Enregistrer la note</button></div><div id="saisiePrim"><label class="small">Élève</label><select id="noteElevePrim"></select><div class="flex"><input id="primExp" type="number" placeholder="Exp Ecrite"><input id="primLecture" type="number" placeholder="Lecture"><input id="primMaths" type="number" placeholder="Maths"></div><button class="btn" onclick="addNotePrim()">Enregistrer la note</button></div><br><div id="profTables"></div></div></div>
 </div>
 </div>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDmcxZDRuArMwjFWdzmcRhD42YS3Xp9jDs",
-  authDomain: "carte-scolaire-en-un-clic.firebaseapp.com",
-  databaseURL: "https://carte-scolaire-en-un-clic-default-rtdb.firebaseio.com",
-  projectId: "carte-scolaire-en-un-clic",
-  storageBucket: "carte-scolaire-en-un-clic.firebasestorage.app",
-  messagingSenderId: "327937078232",
-  appId: "1:327937078232:web:f0257b9f36401cec8e38ad",
-  measurementId: "G-D40D125VV4"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-let maintenanceOn = false;
-db.ref('settings/maintenance_ayou').on('value', function(snap){
-  maintenanceOn = (snap.val() === true);
-  try{ localStorage.setItem('ayou_maintenance', maintenanceOn ? '1':'0'); }catch(e){}
-  refreshMaintenanceUI();
-  if((currentRole === 'PROF' || currentRole === 'BUREAU') && maintenanceOn){
-    let mb=document.getElementById('maintUserBlock');
-    let ac=document.getElementById('appContent');
-    if(mb) mb.classList.remove('hidden');
-    if(ac) ac.classList.add('hidden');
-  }
-  if((currentRole === 'PROF' || currentRole === 'BUREAU') && !maintenanceOn){
-    let mb=document.getElementById('maintUserBlock');
-    let ac=document.getElementById('appContent');
-    if(mb) mb.classList.add('hidden');
-    if(ac) ac.classList.remove('hidden');
-  }
-});
+var maintenanceOn=false; var currentRole=null; var currentProf=null; var editEleveIndex=-1;
 function isMaintenance(){ return maintenanceOn; }
 function refreshMaintenanceUI(){
   let on = isMaintenance();
@@ -346,10 +252,9 @@ function refreshMaintenanceUI(){
 function toggleMaintenance(){
   if(currentRole !== 'POINTFOCAL'){ alert('Seul le Point Focal peut faire ça.'); return; }
   let newVal = !isMaintenance();
-  db.ref('settings/maintenance_ayou').set(newVal).then(function(){
-    if(newVal) alert('🚧 Plateforme Ayou mise en MAINTENANCE. Tout le monde va voir.');
-    else alert('✅ Maintenance enlevée. La plateforme Ayou est OUVERTE pour tout le monde.');
-  }).catch(function(){ alert('Pas de connexion. Réessaie.'); });
+  maintenanceOn=newVal; refreshMaintenanceUI(); render();
+  if(newVal) alert('🚧 Plateforme Ayou mise en MAINTENANCE.');
+  else alert('✅ Maintenance enlevée. La plateforme Ayou est OUVERTE.');
 }
 function loadData(k,d){try{var v=localStorage.getItem(k);if(v)return JSON.parse(v);return d}catch(e){return d}}
 function saveData(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -357,11 +262,7 @@ var eleves=loadData("ayou_eleves",[]);
 var profs=loadData("ayou_profs",[]);
 var bureauAcc=loadData("ayou_bureau",null);
 var pfAcc=loadData("ayou_pointfocal",null);
-if(!pfAcc){
-  pfAcc={nom:"TOGLA",prenom:"Igor",email:"toglaigor5@gmail.com",tel:"",pass:"12345"};
-  saveData("ayou_pointfocal",pfAcc);
-}
-var currentRole=null;var currentProf=null;var editEleveIndex=-1;
+if(!pfAcc){ pfAcc={nom:"TOGLA",prenom:"Igor",email:"toglaigor5@gmail.com",tel:"",pass:"12345"}; saveData("ayou_pointfocal",pfAcc); }
 var PRIMAIRE=["CI","CP","CE1","CE2","CM1","CM2"];var SECONDAIRE=["6e","5e","4e","3e","2nde","1ere","Tle"];var MATIERES=["Franc","Angl","Espa","Philo","SVT","PCT","Maths"];var DIPLOMES=["BEPC","BAC","CEAP","Licence","Master","CAP","Autre"];
 function classesFor(e){if(e==="EPP AYOU CENTRE")return PRIMAIRE.concat(SECONDAIRE);return PRIMAIRE}
 function shortEPP(e){if(e==="EPP AYOU CENTRE")return "AYOU CENTRE";if(e==="EPP GBEOVA")return "GBEOVA";if(e==="EPP AHOTA")return "AHOTA";return e}
@@ -399,13 +300,13 @@ if(currentRole!=="POINTFOCAL"){alert("Seul le Point Focal peut faire ça.");retu
 if(!bureauAcc){alert("Pas de compte Bureau.");return}
 var np=prompt("Nouveau mot de passe pour le Bureau ("+bureauAcc.nom+" "+bureauAcc.prenom+") :");
 if(!np)return;np=np.trim();if(!np){alert("Mot de passe vide");return}
-bureauAcc.pass=np;save();render();alert("Mot de passe Bureau changé ! Donne ce nouveau mot de passe au Bureau : "+np);
+bureauAcc.pass=np;save();render();alert("Mot de passe Bureau changé !");
 }
 function resetProfPass(i){
 if(currentRole!=="POINTFOCAL"){alert("Seul le Point Focal peut faire ça.");return}
 var p=profs[i];var np=prompt("Nouveau mot de passe pour "+p.nom+" "+p.prenom+" ("+p.email+") :");
 if(!np)return;np=np.trim();if(!np){alert("Mot de passe vide");return}
-profs[i].pass=np;save();render();alert("Mot de passe changé ! Donne ce nouveau mot de passe à "+p.nom+" : "+np);
+profs[i].pass=np;save();render();alert("Mot de passe changé !");
 }
 function openEditPF(){if(!pfAcc)return;document.getElementById("editPFNom").value=pfAcc.nom;document.getElementById("editPFPrenom").value=pfAcc.prenom;document.getElementById("editPFTel").value=pfAcc.tel||"";document.getElementById("editPFEmail").value=pfAcc.email;document.getElementById("editPFPass").value="";openModal("editPFModal")}
 function savePFProfile(){if(!pfAcc)return;var em=document.getElementById("editPFEmail").value.trim().toLowerCase();if(!em||em.indexOf("@")<0){alert("Mets une adresse email valide");return}pfAcc.nom=document.getElementById("editPFNom").value.trim();pfAcc.prenom=document.getElementById("editPFPrenom").value.trim();pfAcc.tel=document.getElementById("editPFTel").value.trim();pfAcc.email=em;var np=document.getElementById("editPFPass").value;if(np)pfAcc.pass=np;save();closeModal("editPFModal");alert("Infos Point Focal modifiées !");render()}
@@ -438,10 +339,17 @@ function top5ParClasse(list){var pc={};for(var i=0;i<list.length;i++){var c=list
 function top5Cell(t){if(t)return '<td class="top5cell">⭐ Top 5</td>';return '<td>-</td>'}
 function eppCode(e){if(e==="EPP AYOU CENTRE")return "AYOU";if(e==="EPP GBEOVA")return "GBEOVA";if(e==="EPP AHOTA")return "AHOTA";return "AYOU"}
 function renderPrimOne(ecole,classe){var code=eppCode(ecole);var tb=document.getElementById("tbodyPrim-"+code+"-"+classe);if(!tb)return;var list=eleves.filter(function(e){return e.ecole===ecole&&e.classe===classe});var ranked=rangList(list,calcPrim);top5ParClasse(ranked);tb.innerHTML="";if(ranked.length===0){tb.innerHTML="<tr><td colspan='11'>Aucun eleve dans ce tableau pour le moment.</td></tr>";return}for(var i=0;i<ranked.length;i++){var r=ranked[i];var e=r.e;tb.innerHTML+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+e.classe+"</td><td>"+(e.prim.exp||0)+"</td><td>"+(e.prim.lecture||0)+"</td><td>"+(e.prim.maths||0)+"</td><td>"+r.total.toFixed(2)+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td>"+top5Cell(r.isTop5)+"</tr>"}}
-function renderAllPrim(){var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];for(var i=0;i<epps.length;i++)for(var j=0;j<PRIMAIRE.length;j++)renderPrimOne(epps[i],PRIMAIRE[j])}
+function renderAllPrim(){
+var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];
+var zone=document.getElementById("primTables"); if(!zone) return; zone.innerHTML="";
+for(var i=0;i<epps.length;i++){ for(var j=0;j<PRIMAIRE.length;j++){
+var ecole=epps[i]; var classe=PRIMAIRE[j]; var code=eppCode(ecole);
+zone.innerHTML+='<div class="eppTitle">'+ecole+' - '+classe+'</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-'+code+'-'+classe+'"></tbody></table><br><button class="btn" onclick="printPrim(\'primTables\',\''+ecole+' - '+classe+'\')">🖨️ Imprimer '+ecole+' - '+classe+'</button>';
+}}
+for(var i=0;i<epps.length;i++)for(var j=0;j<PRIMAIRE.length;j++)renderPrimOne(epps[i],PRIMAIRE[j]);
+}
 function render(){
-hideBureauLink();
-refreshMaintenanceUI();
+hideBureauLink(); refreshMaintenanceUI();
 var home=document.getElementById("homePage");var app=document.getElementById("app");
 if(!currentRole){home.style.display="block";app.style.display="none"}else{home.style.display="none";app.style.display="block"}
 if(currentRole==="POINTFOCAL")document.getElementById("who").innerText="Point Focal - "+(pfAcc?pfAcc.nom+" "+pfAcc.prenom:"");
@@ -451,8 +359,7 @@ else document.getElementById("who").innerText="";
 document.getElementById("menuPF").style.display=currentRole==="POINTFOCAL"?"flex":"none";
 document.getElementById("menuBureau").style.display=currentRole==="BUREAU"?"flex":"none";
 document.getElementById("menuProf").style.display=currentRole==="PROF"?"flex":"none";
-var mb=document.getElementById('maintUserBlock');
-var ac=document.getElementById('appContent');
+var mb=document.getElementById('maintUserBlock'); var ac=document.getElementById('appContent');
 if((currentRole==="PROF"||currentRole==="BUREAU") && isMaintenance()){ if(mb) mb.classList.remove('hidden'); if(ac) ac.classList.add('hidden'); }
 else{ if(mb) mb.classList.add('hidden'); if(ac) ac.classList.remove('hidden'); }
 if(currentRole==="POINTFOCAL"){var apf=document.querySelector("#menuPF button.active");if(!apf)showTab('tab-pf-infos',document.querySelector('#menuPF button'))}
@@ -502,10 +409,10 @@ function addNoteSec(){var idx=parseInt(document.getElementById("noteEleve").valu
 function addNotePrim(){var idx=parseInt(document.getElementById("noteElevePrim").value);var exp=parseFloat(document.getElementById("primExp").value||0);var lec=parseFloat(document.getElementById("primLecture").value||0);var ma=parseFloat(document.getElementById("primMaths").value||0);if(isNaN(idx)){alert("Pas d'eleve");return}eleves[idx].prim={exp:exp,lecture:lec,maths:ma};save();render();alert("Note enregistrée !")}
 function printEncadrants(){window.print()}
 function printPaiement(){window.print()}
-function printPrim(cardId,titre){var card=document.getElementById(cardId);if(!card)return;var w=window.open("","_blank");w.document.write("<html><head><title>"+titre+" - Primaire</title><style>body{font-family:Arial} table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid #333;padding:6px;text-align:center} th{background:#0f3d2e;color:#fff} button{display:none} h1,h2{text-align:center} @page{size:A4 landscape}</style></head><body><h1>COURS DE VACANCES - AYOU</h1><h2>Tableau Primaire - "+titre+"</h2><p style='text-align:center'>Nom - Prenom - Sexe - Classe - Exp Ecrite - Lecture - Maths - Total - Moyenne - Rang - Top 5</p>"+card.innerHTML+"<script>window.onload=function(){window.print()}<\/script></body></html>");w.document.close()}
+function printPrim(cardId,titre){var card=document.getElementById(cardId);if(!card)return;var w=window.open("","_blank");w.document.write("<html><head><title>"+titre+" - Primaire</title><style>body{font-family:Arial} table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid #333;padding:6px;text-align:center} th{background:#0f3d2e;color:#fff} button{display:none} h1,h2{text-align:center} @page{size:A4 landscape}</style></head><body><h1>COURS DE VACANCES - AYOU</h1><h2>Tableau Primaire - "+titre+"</h2>"+card.innerHTML+"<script>window.onload=function(){window.print()}<\/script></body></html>");w.document.close()}
 render();
 </script> 
-  <script>
+<script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
