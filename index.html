@@ -101,16 +101,21 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <button class="btn-connexion" id="btnConnHome" onclick="openModal('loginModal')">🔐 CONNEXION</button>
 <p style="margin:8px 0 0;font-size:13px;color:#555">Cliquez ici pour vous connecter</p>
 </div>
-<div class="flash">📢 FLASH INFO : Le choix des EPP et des classes seront validés ou corrigés par le Bureau. Attendez la validation.</div>
-<div class="card"><h3>Statistiques par centre - Automatique</h3>
-<h4>EPP AYOU CENTRE - CI a CM2</h4><div class="grid"><div class="stat"><b id="a1G">0</b>Garcons</div><div class="stat"><b id="a1F">0</b>Filles</div><div class="stat stat2"><b id="a1T">0</b>Total</div></div>
-<h4>EPP AYOU CENTRE - 6e a Tle</h4><div class="grid"><div class="stat"><b id="a2G">0</b>Garcons</div><div class="stat"><b id="a2F">0</b>Filles</div><div class="stat stat2"><b id="a2T">0</b>Total</div></div>
-<h4>EPP GBEOVA - CI a CM2</h4><div class="grid"><div class="stat"><b id="gG">0</b>Garcons</div><div class="stat"><b id="gF">0</b>Filles</div><div class="stat stat2"><b id="gT">0</b>Total</div></div>
-<h4>EPP AHOTA - CI a CM2</h4><div class="grid"><div class="stat"><b id="hG">0</b>Garcons</div><div class="stat"><b id="hF">0</b>Filles</div><div class="stat stat2"><b id="hT">0</b>Total</div></div>
+<div class="card"><h3>Statistique par EPP</h3>
+<h4>EPP AYOU CENTRE - CI au CM2</h4><div class="grid"><div class="stat"><b id="a1G">0</b>Garcons</div><div class="stat"><b id="a1F">0</b>Filles</div><div class="stat stat2"><b id="a1T">0</b>Total</div></div>
+<h4>EPP AYOU CENTRE - 6e en Terminale</h4><div class="grid"><div class="stat"><b id="a2G">0</b>Garcons</div><div class="stat"><b id="a2F">0</b>Filles</div><div class="stat stat2"><b id="a2T">0</b>Total</div></div>
+<h4>EPP GBEOVA - CI au CM2</h4><div class="grid"><div class="stat"><b id="gG">0</b>Garcons</div><div class="stat"><b id="gF">0</b>Filles</div><div class="stat stat2"><b id="gT">0</b>Total</div></div>
+<h4>EPP AHOTA - CI au CM2</h4><div class="grid"><div class="stat"><b id="hG">0</b>Garcons</div><div class="stat"><b id="hF">0</b>Filles</div><div class="stat stat2"><b id="hT">0</b>Total</div></div>
 <p class="small"><b>Total general : </b><span id="bTotal">0</span> apprenants</p></div>
 <div class="card"><h3>Base des encadrants</h3><div class="grid"><div class="stat"><b id="eHomme">0</b>Hommes</div><div class="stat"><b id="eFemme">0</b>Femmes</div><div class="stat" style="background:#e0f2fe"><b id="eTotal">0</b>Total Encadrants</div></div></div>
-<div class="card noPrint"><h3>Informations utiles</h3><p>Cours du lundi au vendredi, 8h a 12h<br>Inscription uniquement au Bureau<br>Chaque encadrant ne voit que sa classe<br>Seul le Bureau voit tout et peut imprimer</p>
-<p id="bureauLinkZone" style="text-align:center;margin-top:14px"><span class="link" onclick="openModal('registerBureauModal')">Creer le compte Bureau</span></p></div>
+<div class="card"><h3>Base de données des apprenants</h3>
+<p class="small" style="text-align:left">Total des inscrits par EPP :</p>
+<h4>EPP AYOU CENTRE - Tous les inscrits</h4><div class="grid"><div class="stat"><b id="db1G">0</b>Garcons</div><div class="stat"><b id="db1F">0</b>Filles</div><div class="stat stat2"><b id="db1T">0</b>Total</div></div>
+<h4>EPP GBEOVA - Tous les inscrits</h4><div class="grid"><div class="stat"><b id="db2G">0</b>Garcons</div><div class="stat"><b id="db2F">0</b>Filles</div><div class="stat stat2"><b id="db2T">0</b>Total</div></div>
+<h4>EPP AHOTA - Tous les inscrits</h4><div class="grid"><div class="stat"><b id="db3G">0</b>Garcons</div><div class="stat"><b id="db3F">0</b>Filles</div><div class="stat stat2"><b id="db3T">0</b>Total</div></div>
+<p class="small"><b>Total des inscrits - Tous les EPP : </b><span id="dbTotal">0</span> apprenants</p></div>
+<div class="flash">📢 FLASH INFO : Le choix des EPP et des classes seront validés ou corrigés par le Bureau. Attendez la validation.</div>
+<p id="bureauLinkZone" style="text-align:center;margin-top:14px"><span class="link" onclick="openModal('registerBureauModal')">Creer le compte Bureau</span></p>
 <div class="lieu-box">
 <h3 style="margin:0 0 8px">📍 Lieu :</h3>
 <span class="lieu-pill">EPP AYOU CENTRE</span>
@@ -454,6 +459,10 @@ var a2=count("EPP AYOU CENTRE",function(e){return isSecondaire(e.classe)});docum
 var gg=count("EPP GBEOVA",function(e){return true});document.getElementById("gG").innerText=gg.g;document.getElementById("gF").innerText=gg.f;document.getElementById("gT").innerText=gg.t;
 var hh=count("EPP AHOTA",function(e){return true});document.getElementById("hG").innerText=hh.g;document.getElementById("hF").innerText=hh.f;document.getElementById("hT").innerText=hh.t;
 document.getElementById("bTotal").innerText=eleves.length;
+document.getElementById("db1G").innerText=a1.g+a2.g;document.getElementById("db1F").innerText=a1.f+a2.f;document.getElementById("db1T").innerText=a1.t+a2.t;
+document.getElementById("db2G").innerText=gg.g;document.getElementById("db2F").innerText=gg.f;document.getElementById("db2T").innerText=gg.t;
+document.getElementById("db3G").innerText=hh.g;document.getElementById("db3F").innerText=hh.f;document.getElementById("db3T").innerText=hh.t;
+document.getElementById("dbTotal").innerText=eleves.length;
 var eh=0,ef=0;for(var i=0;i<profs.length;i++){if(profs[i].sexe==="Homme")eh++;else ef++}
 document.getElementById("eHomme").innerText=eh;document.getElementById("eFemme").innerText=ef;document.getElementById("eTotal").innerText=profs.length;
 var te=document.getElementById("tbodyEncadrants");if(te){te.innerHTML="";for(var i=0;i<profs.length;i++){var p=profs[i];te.innerHTML+="<tr><td>"+p.nom+"</td><td>"+p.prenom+"</td><td>"+shortSexe(p.sexe)+"</td><td>"+p.email+"</td><td>"+(p.diplome||"")+"</td><td>"+shortOption(p.option)+"</td><td>"+shortEPP(p.ecole)+"</td><td>"+p.classe+"</td></tr>"}document.getElementById("encTotal").innerText=profs.length}
