@@ -10,6 +10,7 @@
 <title>COURS DE VACANCES AYOU - V20</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#111}
 header{background:#0f3d2e;color:#fff;padding:18px;text-align:center}
@@ -133,8 +134,18 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <label>Mot de passe</label>
 <div class="pass-wrap"><input id="loginPass" type="password" placeholder="Mot de passe"><button type="button" class="eye-btn" onclick="togglePass('loginPass',this)">👁️</button></div>
 <button class="btn" id="btnLogin" onclick="doLogin()"><span class="spinner" id="loginSpinner"></span><span id="loginBtnText">Se connecter</span></button>
+<p style="text-align:center;margin:10px 0 0"><span class="link" onclick="openModal('forgotModal');closeModal('loginModal')">🔑 Mot de passe oublié ? Clique ici</span></p>
 <p style="text-align:center" class="small">Tu nas pas de compte ? <span class="link" onclick="openModal('registerModal');closeModal('loginModal')">Cree ton compte</span></p>
 <button class="btn" style="background:#ddd;color:#111" onclick="closeModal('loginModal')">Fermer</button></div></div>
+
+<div class="modal" id="forgotModal"><div class="modalBox">
+<h2>🔑 Mot de passe oublié</h2>
+<p class="small">Entre ton email, Firebase va t'envoyer un lien pour changer ton mot de passe toi-même.</p>
+<label>Adresse email</label><input id="forgotEmail" placeholder="ton.email@gmail.com">
+<button class="btn" onclick="doForgotPassword()">Envoyer le lien de réinitialisation</button>
+<p id="forgotMsg" class="small" style="text-align:center;color:#0f7a4d;font-weight:700"></p>
+<button class="btn" style="background:#ddd;color:#111" onclick="closeModal('forgotModal');openModal('loginModal')">Retour à la connexion</button></div></div>
+
 <div class="modal" id="registerModal"><div class="modalBox">
 <h2>Cree ton compte Encadrant</h2>
 <input id="regNom" placeholder="Nom"><input id="regPrenom" placeholder="Prenom">
@@ -244,6 +255,39 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 </div>
 </div>
 <script>
+// ===== FIREBASE AUTH - TON VRAI CONFIG =====
+var firebaseConfig = {
+  apiKey: "AIzaSyB92jX4T_NcA6HL6sE8cJsrIDrjGOXENak",
+  authDomain: "cours-de-vacances-ayou.firebaseapp.com",
+  projectId: "cours-de-vacances-ayou",
+  storageBucket: "cours-de-vacances-ayou.firebasestorage.app",
+  messagingSenderId: "469040965945",
+  appId: "1:469040965945:web:3446d28de1a37f098ee0e8"
+};
+try{ firebase.initializeApp(firebaseConfig); }catch(e){}
+function doForgotPassword(){
+  var email = document.getElementById("forgotEmail").value.trim().toLowerCase();
+  if(!email || email.indexOf("@")<0){ alert("Mets une adresse email valide"); return; }
+  document.getElementById("forgotMsg").innerText = "Envoi en cours...";
+  firebase.auth().sendPasswordResetEmail(email).then(function(){
+    document.getElementById("forgotMsg").innerText = "✅ Lien envoyé ! Va vérifier ta boîte mail (et tes SPAMS) et clique sur le lien pour changer ton mot de passe.";
+    alert("Lien envoyé à "+email+" ! Vérifie ta boîte mail.");
+  }).catch(function(err){
+    var found = false;
+    if(bureauAcc && bureauAcc.gmail===email) found=true;
+    for(var i=0;i<profs.length;i++){ if(profs[i].email===email) found=true; }
+    if(pfAcc && pfAcc.email===email) found=true;
+    if(found){
+      document.getElementById("forgotMsg").innerText = "Ce compte est un ancien compte. Demande au Point Focal de te changer le mot de passe, ou crée un nouveau compte avec ce même email via Firebase.";
+      alert("Ce compte est un ancien compte local. Le Point Focal doit te changer le mot de passe depuis 'Tous les comptes'.");
+    } else {
+      document.getElementById("forgotMsg").innerText = "Erreur : "+err.message;
+      alert("Erreur : "+err.message);
+    }
+  });
+}
+// ===== FIN FIREBASE AUTH =====
+
 var maintenanceOn=false; var currentRole=null; var currentProf=null; var editEleveIndex=-1;
 function isMaintenance(){ return maintenanceOn; }
 function refreshMaintenanceUI(){
