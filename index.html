@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#008751">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COURS DE VACANCES AYOU - V20</title>
+<title>COURS DE VACANCES AYOU - V21</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#111}
-header{background:#0f3d2e;color:#fff;padding:18px;text-align:center}
+header{background:#0f3d2e;color:#fff;padding:18px;text-align:center;position:relative}
 header h1{margin:0;font-size:22px}
 .wrap{max-width:1150px;margin:auto;padding:14px}
 .card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -85,13 +85,46 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 .btn-reset{background:#7c3aed;color:#fff;border:0;padding:7px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
 .tigor-badge{position:fixed;right:0;bottom:18px;z-index:999;background:#0f3d2e;color:#ffcc00;border:2px solid #ffcc00;border-right:0;border-radius:12px 0 0 12px;padding:9px 8px;font-weight:900;font-size:11px;letter-spacing:0.5px;white-space:nowrap;box-shadow:-2px 2px 8px rgba(0,0,0,.25)}
 .btn-print{background:#0f3d2e;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+/* ===== V21 - PUB + MENU ===== */
+.hamburger{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#ffcc00;border:0;border-radius:10px;width:46px;height:42px;cursor:pointer;font-size:22px;font-weight:900;color:#000;line-height:1}
+.ads-box{background:#fff;border:2px solid #ffcc00;border-radius:14px;padding:0;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ads-greeting{background:#0f3d2e;color:#fff;padding:12px;text-align:center;font-weight:800;font-size:15px}
+.ads-greeting span{color:#ffcc00}
+.ads-track{background:#ffcc00;color:#000;padding:10px 12px;font-weight:800;font-size:14px;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+.ads-dots{text-align:center;padding:6px;background:#fff7cc;font-size:12px;color:#555}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:100}
+.drawer-overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;width:88%;max-width:340px;height:100%;background:#fff;z-index:101;transform:translateX(100%);transition:transform .3s ease;box-shadow:-4px 0 16px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-head{background:#0f3d2e;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.drawer-head b{font-size:16px}
+.drawer-close{background:#ffcc00;border:0;border-radius:8px;padding:8px 12px;font-weight:900;cursor:pointer}
+.drawer-body{padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.drawer-btn{background:#eefdf3;border:2px solid #0f7a4d;color:#0f3d2e;padding:15px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
+.drawer-btn small{display:block;font-weight:400;font-size:12px;color:#555;margin-top:3px}
+.drawer-btn.yellow{background:#fff7cc;border-color:#eab308}
 </style>
 </head>
 <body>
 <div class="tigor-badge">TIGOR-TIC</div>
+<!-- MENU 3 TRAITS V21 -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+<div class="drawer-head"><b>☰ MENU</b><button class="drawer-close" onclick="closeDrawer()">✕ Fermer</button></div>
+<div class="drawer-body">
+<button class="drawer-btn yellow" onclick="confirmDispo()">✅ Confirmer ma disponibilité<small>Clique pour confirmer que tu es disponible</small></button>
+<button class="drawer-btn" onclick="closeDrawer();openModal('encadrantsModal')">👨‍🏫 Base des encadrants<small>Voir Hommes / Femmes / Total</small></button>
+<button class="drawer-btn" onclick="closeDrawer();openModal('apprenantsModal')">📚 Base des apprenants<small>Voir Primaire / Secondaire / Total</small></button>
+<p class="small" style="text-align:center">Cours de Vacances - Ayou<br>EPP AYOU CENTRE • EPP GBEOVA • EPP AHOTA</p>
+</div>
+</div>
+<!-- MODALS POUR LE MENU -->
+<div class="modal" id="encadrantsModal"><div class="modalBox"><h3>Base des encadrants</h3><div class="grid"><div class="stat"><b id="eHomme">0</b>Hommes</div><div class="stat"><b id="eFemme">0</b>Femmes</div><div class="stat" style="background:#e0f2fe"><b id="eTotal">0</b>Total Encadrants</div></div><br><button class="btn" style="background:#ddd;color:#111" onclick="closeModal('encadrantsModal')">Fermer</button></div></div>
+<div class="modal" id="apprenantsModal"><div class="modalBox"><h3>Base de données des apprenants</h3><p class="small">Tous les EPP ensemble :</p><h4>Primaire</h4><div class="grid"><div class="stat"><b id="effPrimG">0</b>Garcons</div><div class="stat"><b id="effPrimF">0</b>Filles</div><div class="stat stat2"><b id="effPrimT">0</b>Total</div></div><h4>Secondaire</h4><div class="grid"><div class="stat"><b id="effSecG">0</b>Garcons</div><div class="stat"><b id="effSecF">0</b>Filles</div><div class="stat stat2"><b id="effSecT">0</b>Total</div></div><p class="small"><b>Total des inscrits - Tous les EPP : </b><span id="dbTotal">0</span> apprenants</p><button class="btn" style="background:#ddd;color:#111" onclick="closeModal('apprenantsModal')">Fermer</button></div></div>
+
 <div id="homePage">
 <div class="benin-flag-trait"><div class="flag-green"></div><div class="flag-yellow"></div><div class="flag-red"></div></div>
-<header><h1>COURS DE VACANCES - AYOU</h1><p style="margin:5px 0 0;font-size:11px;color:#ffcc00">VERSION 20</p></header>
+<header><h1>COURS DE VACANCES - AYOU</h1><p style="margin:5px 0 0;font-size:11px;color:#ffcc00">VERSION 21</p><button class="hamburger" onclick="openDrawer()">☰</button></header>
 <div class="wrap">
 <div id="maintHomeBanner" class="maint-banner hidden">🚧 PLATEFORME EN MAINTENANCE 🚧<br><span style="font-size:12px;font-weight:700">Veuillez revenir plus tard. Merci de votre compréhension.</span></div>
 <div class="welcome-rect">
@@ -102,19 +135,18 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <button class="btn-connexion" id="btnConnHome" onclick="openModal('loginModal')">🔐 CONNEXION</button>
 <p style="margin:8px 0 0;font-size:13px;color:#555">Cliquez ici pour vous connecter</p>
 </div>
+<!-- PUBLICITE QUI CIRCULE V21 -->
+<div class="ads-box">
+<div class="ads-greeting" id="greetingBox">👋 <span id="greetingText">Bonjour</span>, Bienvenue sur la plateforme des cours de vacances</div>
+<div class="ads-track" id="adsTrack">📢 Les cours de vacances se deroulent dans les 3 EPP : EPP AYOU CENTRE, EPP GBEOVA, EPP AHOTA</div>
+<div class="ads-dots">✨ Publicités Éducation • Cours de Vacances Ayou • Restez connectés ✨</div>
+</div>
 <div class="card"><h3>Statistique par EPP</h3>
 <h4>EPP AYOU CENTRE (CI au CM2)</h4><div class="grid"><div class="stat"><b id="a1G">0</b>Garcons</div><div class="stat"><b id="a1F">0</b>Filles</div><div class="stat stat2"><b id="a1T">0</b>Total</div></div>
 <h4>EPP AYOU CENTRE (6e en Terminale)</h4><div class="grid"><div class="stat"><b id="a2G">0</b>Garcons</div><div class="stat"><b id="a2F">0</b>Filles</div><div class="stat stat2"><b id="a2T">0</b>Total</div></div>
 <h4>EPP GBEOVA (CI au CM2)</h4><div class="grid"><div class="stat"><b id="gG">0</b>Garcons</div><div class="stat"><b id="gF">0</b>Filles</div><div class="stat stat2"><b id="gT">0</b>Total</div></div>
 <h4>EPP AHOTA (CI au CM2)</h4><div class="grid"><div class="stat"><b id="hG">0</b>Garcons</div><div class="stat"><b id="hF">0</b>Filles</div><div class="stat stat2"><b id="hT">0</b>Total</div></div>
 <p class="small"><b>Total general : </b><span id="bTotal">0</span> apprenants</p></div>
-<div class="card"><h3>Base des encadrants</h3><div class="grid"><div class="stat"><b id="eHomme">0</b>Hommes</div><div class="stat"><b id="eFemme">0</b>Femmes</div><div class="stat" style="background:#e0f2fe"><b id="eTotal">0</b>Total Encadrants</div></div></div>
-<div class="card"><h3>Base de données des apprenants</h3>
-<h4>Effectif total des inscrits</h4>
-<p class="small" style="text-align:left">Tous les EPP ensemble :</p>
-<h4>Primaire</h4><div class="grid"><div class="stat"><b id="effPrimG">0</b>Garcons</div><div class="stat"><b id="effPrimF">0</b>Filles</div><div class="stat stat2"><b id="effPrimT">0</b>Total</div></div>
-<h4>Secondaire</h4><div class="grid"><div class="stat"><b id="effSecG">0</b>Garcons</div><div class="stat"><b id="effSecF">0</b>Filles</div><div class="stat stat2"><b id="effSecT">0</b>Total</div></div>
-<p class="small"><b>Total des inscrits - Tous les EPP : </b><span id="dbTotal">0</span> apprenants</p></div>
 <div class="flash">📢 FLASH INFO : Le choix des EPP et des classes seront validés ou corrigés par le Bureau. Attendez la validation.</div>
 <p id="bureauLinkZone" style="text-align:center;margin-top:14px"><span class="link" onclick="openModal('registerBureauModal')">Creer le compte Bureau</span></p>
 <div class="lieu-box">
@@ -246,15 +278,28 @@ table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid
 <div id="tab-bureau-validations" class="tab"><div class="card"><h3>✅ Validation des choix des encadrants</h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Statut</th><th>Action</th></tr></thead><tbody id="tbodyValidations"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer les validations</button></div></div>
 <div id="tab-bureau-encadrants" class="tab"><div class="card"><h3>👨‍🏫 Base des encadrants - Total : <span id="encTotal">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Email</th><th>Diplome</th><th>Option</th><th>EPP</th><th>Classe</th></tr></thead><tbody id="tbodyEncadrants"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer la base des encadrants</button></div></div>
 <div id="tab-bureau-paiements" class="tab"><div class="card"><h3>💰 Paiement - Total : <span id="sumTotal">0</span> | Payé : <span id="sumPaye">0</span> | Reste : <span id="sumReste">0</span></h3><table><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Total</th><th>Paye</th><th>Reste</th><th>Action</th></tr></thead><tbody id="tbodyPaiement"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer les paiements</button></div><div class="card"><h3>Corriger un paiement</h3><select id="payEleve"></select><input id="payTotal" type="number" placeholder="Total a payer"><input id="payPaye" type="number" placeholder="Montant paye"><button class="btn" onclick="updatePaiement()">Corriger</button></div></div>
-<div id="tab-bureau-primaire" class="tab"><div class="card"><h3>📘 Fichier Primaire</h3><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer tout le fichier Primaire</button><div id="primTables"></div></div></div>
-<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Moyennes par Classe (6e - Tle)</h3><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer toutes les moyennes</button><div id="secParClasse"></div></div></div>
-<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Les 5 Premiers par Classe</h3><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer tous les 5 Premiers par Classe</button><div id="top5Recap"></div></div></div>
+<div id="tab-bureau-primaire" class="tab"><div class="card"><h3>📘 Fichier Primaire</h3><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer TOUT le Fichier Primaire (Toutes les classes)</button><div id="primTables"></div></div></div>
+<div id="tab-bureau-secondaire" class="tab"><div class="card"><h3>📗 Moyennes par Classe (6e - Tle)</h3><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer TOUTES les Moyennes (Toutes les classes)</button><div id="secParClasse"></div></div></div>
+<div id="tab-bureau-general" class="tab"><div class="card"><h3>🏆 Les 5 Premiers par Classe</h3><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer TOUS les 5 Premiers (Toutes les classes)</button><div id="top5Recap"></div></div></div>
 <div id="tab-bureau-recap" class="tab"><div class="card"><h3>📋 Tableau Récapitulatif Général - Tous les 5 Premiers (CI à Tle)</h3><div id="grandRecap"></div><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer le tableau récapitulatif</button></div></div>
 <div id="tab-prof-infos" class="tab"><div class="card"><h3>👤 Mes Informations - Encadrant</h3><div class="profile" id="profileInfos"></div><div id="validationStatut" style="margin-top:10px"></div><br><button class="btn" onclick="openEditProfile()">✏️ Modifier mes infos</button><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer mes informations</button></div></div>
 <div id="tab-prof-classe" class="tab"><div class="card"><h3>📚 Ma Classe - <span id="profClasseLabel"></span></h3><div id="saisieSec"><label class="small">Élève</label><select id="noteEleve"></select><label class="small">Matière</label><select id="noteMatiere"><option>Franc</option><option>Angl</option><option>Espa</option><option>Philo</option><option>SVT</option><option>PCT</option><option>Maths</option></select><div class="flex"><input id="noteI1" type="number" placeholder="Interro 1"><input id="noteI2" type="number" placeholder="Interro 2"><input id="noteDev" type="number" placeholder="Devoir"></div><button class="btn" onclick="addNoteSec()">Enregistrer la note</button></div><div id="saisiePrim"><label class="small">Élève</label><select id="noteElevePrim"></select><div class="flex"><input id="primExp" type="number" placeholder="Exp Ecrite"><input id="primLecture" type="number" placeholder="Lecture"><input id="primMaths" type="number" placeholder="Maths"></div><button class="btn" onclick="addNotePrim()">Enregistrer la note</button></div><br><div id="profTables"></div><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer ma classe</button></div></div>
 </div>
 </div>
 <script>
+// ===== V21 - MENU + PUB + IMPRESSION =====
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerOverlay').classList.remove('open')}
+function confirmDispo(){closeDrawer();alert("Fonctionnalité à venir dès les prochains cours de vacances. Merci !")}
+function updateGreeting(){var h=new Date().getHours();var g="Bonjour";if(h>=12&&h<18)g="Bon après-midi";else if(h>=18||h<5)g="Bonsoir";var el=document.getElementById('greetingText');if(el)el.innerText=g}
+var adsList=["📢 Les cours de vacances se deroulent dans les 3 EPP : EPP AYOU CENTRE, EPP GBEOVA, EPP AHOTA","📚 L'éducation c'est l'avenir ! Inscrivez vos enfants aux cours de vacances Ayou","⏰ Les cours se deroulent du lundi au vendredi de 8h a 12h","📢 FLASH INFO : Le choix des EPP et des classes seront validés ou corrigés par le Bureau. Attendez la validation.","🎓 Cours de Vacances Ayou : Primaire (CI au CM2) et Secondaire (6e en Terminale)","📍 Lieu : EPP AYOU CENTRE - EPP GBEOVA - EPP AHOTA","✨ Réussir, c'est se préparer pendant les vacances !"];
+var adsIdx=0;function rotateAds(){var t=document.getElementById('adsTrack');if(!t)return;t.style.opacity=0;setTimeout(function(){adsIdx=(adsIdx+1)%adsList.length;t.innerText=adsList[adsIdx];t.style.opacity=1},400)}
+updateGreeting();setInterval(rotateAds,4000);setInterval(updateGreeting,60000);
+// Imprimer SEULEMENT une classe
+function printOnly(blockId,titre){
+var el=document.getElementById(blockId);if(!el){alert("Rien à imprimer");return}
+var w=window.open("","_blank");w.document.write("<html><head><title>"+titre+"</title><style>body{font-family:Arial;padding:16px} table{width:100%;border-collapse:collapse;font-size:12px} th,td{border:1px solid #333;padding:6px;text-align:center} th{background:#0f3d2e;color:#fff} button{display:none} h1,h2{text-align:center} @page{size:A4 landscape}</style></head><body><h1>COURS DE VACANCES - AYOU</h1><h2>"+titre+"</h2>"+el.innerHTML+"<script>window.onload=function(){window.print()}<\/script></body></html>");w.document.close()
+}
 // ===== FIREBASE AUTH - TON VRAI CONFIG =====
 var firebaseConfig = {
   apiKey: "AIzaSyB92jX4T_NcA6HL6sE8cJsrIDrjGOXENak",
@@ -406,13 +451,15 @@ function rangList(list,fn){var arr=list.map(function(e){var c=fn(e);return{e:e,t
 function top5ParClasse(list){var pc={};for(var i=0;i<list.length;i++){var c=list[i].e.classe;if(!pc[c])pc[c]=[];pc[c].push(list[i])}for(var k in pc){pc[k].sort(function(a,b){return b.moy-a.moy});for(var j=0;j<pc[k].length;j++){pc[k][j].rangClasse=j+1;pc[k][j].isTop5=(j<5)}}return pc}
 function top5Cell(t){if(t)return '<td class="top5cell">⭐ Top 5</td>';return '<td>-</td>'}
 function eppCode(e){if(e==="EPP AYOU CENTRE")return "AYOU";if(e==="EPP GBEOVA")return "GBEOVA";if(e==="EPP AHOTA")return "AHOTA";return "AYOU"}
+function safeId(s){return s.replace(/[^A-Za-z0-9]/g,'_')}
 function renderPrimOne(ecole,classe){var code=eppCode(ecole);var tb=document.getElementById("tbodyPrim-"+code+"-"+classe);if(!tb)return;var list=eleves.filter(function(e){return e.ecole===ecole&&e.classe===classe});var ranked=rangList(list,calcPrim);top5ParClasse(ranked);tb.innerHTML="";if(ranked.length===0){tb.innerHTML="<tr><td colspan='11'>Aucun eleve dans ce tableau pour le moment.</td></tr>";return}for(var i=0;i<ranked.length;i++){var r=ranked[i];var e=r.e;tb.innerHTML+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+e.classe+"</td><td>"+(e.prim.exp||0)+"</td><td>"+(e.prim.lecture||0)+"</td><td>"+(e.prim.maths||0)+"</td><td>"+r.total.toFixed(2)+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td>"+top5Cell(r.isTop5)+"</tr>"}}
 function renderAllPrim(){
 var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];
 var zone=document.getElementById("primTables"); if(!zone) return; zone.innerHTML="";
 for(var i=0;i<epps.length;i++){ for(var j=0;j<PRIMAIRE.length;j++){
 var ecole=epps[i]; var classe=PRIMAIRE[j]; var code=eppCode(ecole);
-zone.innerHTML+='<div class="eppTitle">'+ecole+' - '+classe+'</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-'+code+'-'+classe+'"></tbody></table><br><button class="btn-print noPrint" onclick="window.print()">🖨️ Imprimer '+ecole+' - '+classe+'</button>';
+var blockId="primBlock-"+code+"-"+classe;
+zone.innerHTML+='<div id="'+blockId+'"><div class="eppTitle">'+ecole+' - '+classe+'</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th><th>Top 5</th></tr></thead><tbody id="tbodyPrim-'+code+'-'+classe+'"></tbody></table></div><br><button class="btn-print noPrint" onclick="printOnly(\''+blockId+'\',\'Fichier Primaire - '+ecole+' - '+classe+'\')">🖨️ Imprimer '+ecole+' - '+classe+' SEULEMENT</button><br><br>';
 }}
 for(var i=0;i<epps.length;i++)for(var j=0;j<PRIMAIRE.length;j++)renderPrimOne(epps[i],PRIMAIRE[j]);
 }
@@ -422,10 +469,11 @@ for(var ci=0;ci<SECONDAIRE.length;ci++){
 var classe=SECONDAIRE[ci];
 var list=eleves.filter(function(e){return e.classe===classe});
 var ranked=rangList(list,calcSec);
-var h='<div class="eppTitle">CLASSE DE '+classe+' - Moyennes par Classe</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Franc</th><th>Angl</th><th>Espa</th><th>Philo</th><th>SVT</th><th>PCT</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th></tr></thead><tbody>';
+var blockId="secBlock-"+safeId(classe);
+var h='<div id="'+blockId+'"><div class="eppTitle">CLASSE DE '+classe+' - Moyennes par Classe</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Franc</th><th>Angl</th><th>Espa</th><th>Philo</th><th>SVT</th><th>PCT</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th></tr></thead><tbody>';
 if(ranked.length===0){h+="<tr><td colspan='13'>Aucun eleve dans cette classe pour le moment.</td></tr>";}
 for(var i=0;i<ranked.length;i++){var r=ranked[i];var e=r.e;h+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td>";for(var m=0;m<MATIERES.length;m++){var n=e.notes[MATIERES[m]];var has=(n && (n.i1||n.i2||n.dev));h+="<td>"+(has?(((n.i1||0)+(n.i2||0)+(n.dev||0)*2)/4).toFixed(2):"-")+"</td>"}h+="<td>"+r.total.toFixed(2)+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h+="</tbody></table><br><button class='btn-print noPrint' onclick='window.print()'>🖨️ Imprimer "+classe+"</button><br><br>";
+h+="</tbody></table></div><br><button class='btn-print noPrint' onclick='printOnly(\""+blockId+"\",\"Moyennes - "+classe+" SEULEMENT\")'>🖨️ Imprimer "+classe+" SEULEMENT</button><br><br>";
 zone.innerHTML+=h;
 }
 }
@@ -461,10 +509,11 @@ for(var pj2=0;pj2<PRIMAIRE.length;pj2++){
 var ecole2=epps[ei2]; var classeP=PRIMAIRE[pj2];
 var listP=eleves.filter(function(e){return e.ecole===ecole2&&e.classe===classeP});
 var rankedP=rangList(listP,calcPrim); var topP=rankedP.slice(0,5);
-var h='<div class="eppTitle">'+shortEPP(ecole2)+' - '+classeP+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
+var blockId="top5Prim-"+eppCode(ecole2)+"-"+classeP;
+var h='<div id="'+blockId+'"><div class="eppTitle">'+shortEPP(ecole2)+' - '+classeP+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
 if(topP.length===0){h+="<tr><td colspan='7'>Aucun eleve pour le moment.</td></tr>";}
 for(var i=0;i<topP.length;i++){var r=topP[i];var e=r.e;h+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h+="</tbody></table><br><button class='btn-print noPrint' onclick='window.print()'>🖨️ Imprimer "+shortEPP(ecole2)+" - "+classeP+"</button><br><br>";
+h+="</tbody></table></div><br><button class='btn-print noPrint' onclick='printOnly(\""+blockId+"\",\"Les 5 Premiers - "+shortEPP(ecole2)+" - "+classeP+" SEULEMENT\")'>🖨️ Imprimer "+shortEPP(ecole2)+" - "+classeP+" SEULEMENT</button><br><br>";
 zone.innerHTML+=h;
 }
 }
@@ -472,10 +521,11 @@ for(var si2=0;si2<SECONDAIRE.length;si2++){
 var classeS=SECONDAIRE[si2];
 var listS=eleves.filter(function(e){return e.classe===classeS});
 var rankedS=rangList(listS,calcSec); var topS=rankedS.slice(0,5);
-var h2='<div class="eppTitle">SECONDAIRE - '+classeS+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
+var blockId2="top5Sec-"+safeId(classeS);
+var h2='<div id="'+blockId2+'"><div class="eppTitle">SECONDAIRE - '+classeS+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';
 if(topS.length===0){h2+="<tr><td colspan='6'>Aucun eleve pour le moment.</td></tr>";}
 for(var i=0;i<topS.length;i++){var r=topS[i];var e=topS[i].e;h2+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}
-h2+="</tbody></table><br><button class='btn-print noPrint' onclick='window.print()'>🖨️ Imprimer "+classeS+"</button><br><br>";
+h2+="</tbody></table></div><br><button class='btn-print noPrint' onclick='printOnly(\""+blockId2+"\",\"Les 5 Premiers - "+classeS+" SEULEMENT\")'>🖨️ Imprimer "+classeS+" SEULEMENT</button><br><br>";
 zone.innerHTML+=h2;
 }
 }
