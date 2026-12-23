@@ -67,7 +67,8 @@
 </div></div>
 <script>
 function showSpinner(){var s=document.getElementById('globalSpinner');if(s)s.classList.add('open')}
-function hideSpinner(){var s=document.getElementById('globalSpinner');if(s)s.classList.remove('open')}
+function hideSpinner(){var s=document.getElementById('globalSpinner');if(s)s.classList.remove('open')} function toggleMatiereReg(){var w=document.getElementById("regMatiereWrap");if(w)w.style.display=document.getElementById("regOption").value==="Secondaire"?"block":"none"}
+function toggleMatiereEdit(){var w=document.getElementById("editMatiereWrap");if(w)w.style.display=document.getElementById("editOption").value==="Secondaire"?"block":"none"}
 function showSuccess(titre,sous){document.getElementById('successTitle').innerText=titre;document.getElementById('successSub').innerText=sous||'';openModal('successModal')}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.closest('#successModal'))return;showSpinner();setTimeout(hideSpinner,700);});
 function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('drawerOverlay').classList.add('open')}
