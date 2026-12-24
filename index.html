@@ -12,7 +12,10 @@
 #successBox h2{font-size:28px;color:#16a34a;margin:8px 0;line-height:1.3}
 #successBox p{font-size:16px;color:#333}
 .btn-ok-big{background:#16a34a;color:#fff;border:0;padding:16px;border-radius:12px;font-weight:900;font-size:18px;cursor:pointer;width:100%;margin-top:12px}
-.epp-import-btn{background:#fff;border:2px solid #0f7a4d;color:#0f3d2e;padding:16px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;width:100%;text-align:left;margin-top:8px}
+.epp-import-btn{background:#fff;border:2px solid #0f7a4d;color:#0f3d2e;padding:16px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;width:100%;text-align:left;margin-top:8px} 
+  html,body{overflow-x:hidden;max-width:100%}
+*:has(>table){overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{min-width:650px}
 </style></head><body>
 <div id="globalSpinner"><div class="rond"></div><div>Connexion en cours... Patientez...</div></div>
 <div class="modal" id="successModal"><div class="modalBox"><div id="successBox"><div class="bigCheck">✅</div><h2 id="successTitle">Élève inscrit avec succès</h2><p id="successSub"></p><button class="btn-ok-big" onclick="closeModal('successModal')">OK</button></div></div></div>
