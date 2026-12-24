@@ -105,7 +105,7 @@ dbRef.child("ayou_profs").on("value",function(s){var v=toArray(s.val());if(s.val
 dbRef.child("ayou_bureau").on("value",function(s){if(s.val()!==null){bureauAcc=s.val();syncLocal();try{if(typeof render==="function")render();}catch(e){}setSyncUI(true);}});
 maintRef.on("value",function(s){if(s.val()!==null){maintenanceOn=(s.val()===true);syncLocal();refreshMaintenanceUI();try{if(typeof render==="function")render();}catch(e){}}setSyncUI(true);});
 firebase.database().ref(".info/connected").on("value",function(s){fbConnected=(s.val()===true);if(!fbConnected)setSyncUI(false,"Non connecté - Vérifie ta connexion");});
-setTimeout(function(){if(!fbConnected){setSyncUI(false,"Connexion lente - Vérifie les règles Firebase");}},8000);
+setTimeout(function(){if(!fbConnected){setSyncUI(false,"Connexion lente - Vérifie les règles Firebase");}},8000);}).catch(function(e){setSyncUI(false,"Badge Firebase refuse - Active Anonymous dans Firebase");});
 }}catch(e){setSyncUI(false,"Firebase indisponible");maintRef=null;dbRef=null;}
 var PRIMAIRE=["CI","CP","CE1","CE2","CM1","CM2"],SECONDAIRE=["6e","5e","4e","3e","2nde AB","2nde D","1ere A","1ere B","1ere D","1ere AB","Tle A","Tle B","Tle D","Tle AB"],MATIERES=["Franc","Angl","Espa","Philo","SVT","PCT","Maths"],DIPLOMES=["BEPC","BAC","CEAP","Licence","Master","CAP","Autre"];
 function classesFor(e){if(e==="EPP AYOU CENTRE")return PRIMAIRE.concat(SECONDAIRE);return PRIMAIRE}
