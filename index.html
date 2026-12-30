@@ -180,4 +180,125 @@ function renderGrandRecap(){var zone=document.getElementById("grandRecap");if(!z
 function renderTop5Recap(){var zone=document.getElementById("top5Recap");if(!zone)return;zone.innerHTML="";var epps=["EPP AYOU CENTRE","EPP GBEOVA","EPP AHOTA"];for(var ei2=0;ei2<epps.length;ei2++){for(var pj2=0;pj2<PRIMAIRE.length;pj2++){var ecole2=epps[ei2];var classeP=PRIMAIRE[pj2];var listP=eleves.filter(function(e){return e.ecole===ecole2&&e.classe===classeP&&hasNotePrim(e)});var rankedP=rangList(listP,calcPrim);var topP=rankedP.slice(0,5);var bid="top5Prim-"+eppCode(ecole2)+"-"+classeP;var h='<div class="print-block" id="'+bid+'"><div class="eppTitle">'+shortEPP(ecole2)+' - '+classeP+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>EPP</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';if(topP.length===0){h+="<tr><td colspan='7'>Aucun eleve pour le moment - Pas encore de notes.</td></tr>";}for(var i=0;i<topP.length;i++){var r=topP[i];var e=r.e;h+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}h+="</tbody></table></div><button class='btn-print noPrint' onclick='printOnly(\""+bid+"\",\"Les 5 Premiers - "+shortEPP(ecole2)+" - "+classeP+"\")'>🖨️ Imprimer "+shortEPP(ecole2)+" - "+classeP+"</button>";zone.innerHTML+=h;}}for(var si2=0;si2<SECONDAIRE.length;si2++){var classeS=SECONDAIRE[si2];var listS=eleves.filter(function(e){return e.classe===classeS&&hasNoteSec(e)});var rankedS=rangList(listS,calcSec);var topS=rankedS.slice(0,5);var bid2="top5Sec-"+safeId(classeS);var h2='<div class="print-block" id="'+bid2+'"><div class="eppTitle">SECONDAIRE - '+classeS+' - Les 5 Premiers</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th><th>Classe</th><th>Moyenne</th><th>Rang</th></tr></thead><tbody>';if(topS.length===0){h2+="<tr><td colspan='6'>Aucun eleve pour le moment - Pas encore de notes.</td></tr>";}for(var i=0;i<topS.length;i++){var r=topS[i];var e=topS[i].e;h2+="<tr class='top5'><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+e.classe+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}h2+="</tbody></table></div><button class='btn-print noPrint' onclick='printOnly(\""+bid2+"\",\"Les 5 Premiers - "+classeS+"\")'>🖨️ Imprimer "+classeS+"</button>";zone.innerHTML+=h2;}}
 function render(){hideBureauLink();refreshMaintenanceUI();var home=document.getElementById("homePage");var app=document.getElementById("app");if(!currentRole){home.style.display="block";app.style.display="none"}else{home.style.display="none";app.style.display="block"}if(currentRole==="POINTFOCAL")document.getElementById("who").innerText="Point Focal - "+(pfAcc?pfAcc.nom+" "+pfAcc.prenom:"");else if(currentRole==="BUREAU")document.getElementById("who").innerText="Bureau - "+(bureauAcc?bureauAcc.nom+" "+bureauAcc.prenom:"");else if(currentRole==="PROF")document.getElementById("who").innerText=currentProf?currentProf.nom+" "+currentProf.prenom+" - "+currentProf.ecole+" - "+profClassesText(currentProf):"";else document.getElementById("who").innerText="";var curTab2=document.querySelector(".tab.active");var curId2=curTab2?curTab2.id:null;applyMenuVis();var mb=document.getElementById('maintUserBlock');var ac=document.getElementById('appContent');if((currentRole==="PROF"||currentRole==="BUREAU")&&isMaintenance()){if(mb)mb.classList.remove('hidden');if(ac)ac.classList.add('hidden');}else{if(mb)mb.classList.add('hidden');if(ac)ac.classList.remove('hidden');}showProfile();renderValidationBureau();renderStatutEncadrant();renderPFComptes();function count(ecole,fn){var g=0,f=0;for(var i=0;i<eleves.length;i++){var el=eleves[i];if(el.ecole===ecole&&fn(el)){if(el.sexe==="Garcon")g++;else f++}}return{g:g,f:f,t:g+f}}var a1=count("EPP AYOU CENTRE",function(e){return isPrimaire(e.classe)}),a2=count("EPP AYOU CENTRE",function(e){return isSecondaire(e.classe)}),gg=count("EPP GBEOVA",function(e){return true}),hh=count("EPP AHOTA",function(e){return true});function set(id,v){var el=document.getElementById(id);if(el)el.innerText=v}set("a1G",a1.g);set("a1F",a1.f);set("a1T",a1.t);set("a2G",a2.g);set("a2F",a2.f);set("a2T",a2.t);set("gG",gg.g);set("gF",gg.f);set("gT",gg.t);set("hG",hh.g);set("hF",hh.f);set("hT",hh.t);set("bTotal",eleves.length);set("dbTotal",eleves.length);set("baseTotal",eleves.length);var pg=0,pf=0,sg=0,sf=0;for(var i=0;i<eleves.length;i++){var el=eleves[i];if(isPrimaire(el.classe)){if(el.sexe==="Garcon")pg++;else pf++}if(isSecondaire(el.classe)){if(el.sexe==="Garcon")sg++;else sf++}}set("effPrimG",pg);set("effPrimF",pf);set("effPrimT",pg+pf);set("effSecG",sg);set("effSecF",sf);set("effSecT",sg+sf);var hg=0,hf=0;for(var i=0;i<profs.length;i++){if(profs[i].sexe==="Homme")hg++;else hf++}set("eHomme",hg);set("eFemme",hf);set("eTotal",profs.length);set("encTotal",profs.length);var tb=document.getElementById("tbodyBaseApprenants");if(tb){tb.innerHTML="";for(var i=0;i<eleves.length;i++){var e=eleves[i];tb.innerHTML+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+(e.total||0)+"</td><td>"+(e.paye||0)+"</td><td>"+((e.total||0)-(e.paye||0))+"</td><td class='noPrint'><button class='btn-modif' onclick='openEditEleve("+i+")'>Modifier</button> <button class='btn-del' onclick='deleteEleve("+i+")'>Supprimer</button></td></tr>"}if(eleves.length===0)tb.innerHTML="<tr><td colspan='9'>Aucun eleve pour le moment.</td></tr>"}var tp=document.getElementById("tbodyPaiement");var st=0,sp=0;if(tp){tp.innerHTML="";for(var i=0;i<eleves.length;i++){var e=eleves[i];st+=(e.total||0);sp+=(e.paye||0);tp.innerHTML+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+shortEPP(e.ecole)+"</td><td>"+e.classe+"</td><td>"+(e.total||0)+"</td><td>"+(e.paye||0)+"</td><td>"+((e.total||0)-(e.paye||0))+"</td><td><button class='btn-modif' onclick='openEditEleve("+i+")'>Modifier</button></td></tr>"}if(eleves.length===0)tp.innerHTML="<tr><td colspan='9'>Aucun eleve.</td></tr>"}set("sumTotal",st);set("sumPaye",sp);set("sumReste",st-sp);var pe=document.getElementById("payEleve");if(pe){pe.innerHTML="";for(var i=0;i<eleves.length;i++){var o=document.createElement("option");o.value=i;o.text=eleves[i].nom+" "+eleves[i].prenom+" - "+eleves[i].classe;pe.add(o)}}var te=document.getElementById("tbodyEncadrants");if(te){te.innerHTML="";for(var i=0;i<profs.length;i++){var p=profs[i];te.innerHTML+="<tr><td>"+p.nom+"</td><td>"+p.prenom+"</td><td>"+shortSexe(p.sexe)+"</td><td>"+p.email+"</td><td>"+(p.diplome||"-")+"</td><td>"+shortOption(p.option)+"</td><td>"+shortEPP(p.ecole)+"</td><td>"+profClassesText(p)+"</td></tr>"}if(profs.length===0)te.innerHTML="<tr><td colspan='8'>Aucun encadrant pour le moment.</td></tr>"}renderAllPrim();renderSecParClasse();renderTop5Recap();renderGrandRecap();if(curId2){var t3=document.getElementById(curId2);if(t3){t3.classList.add("active");t3.style.display="block";}}if(currentRole==="PROF"&&currentProf){var pc=getProfClasses(currentProf);document.getElementById("profClasseLabel").innerText=currentProf.ecole+" - "+pc.join(" / ");var isSec=currentProf.option==="Secondaire";document.getElementById("saisieSec").style.display=isSec?"block":"none";document.getElementById("saisiePrim").style.display=isSec?"none":"block";var myEleves=eleves.map(function(e,idx){return{idx:idx,e:e}}).filter(function(x){return x.e.ecole===currentProf.ecole&&pc.indexOf(x.e.classe)>=0});var sel=document.getElementById("noteEleve");var selP=document.getElementById("noteElevePrim");if(sel){sel.innerHTML="";for(var i=0;i<myEleves.length;i++){var o=document.createElement("option");o.value=myEleves[i].idx;o.text=myEleves[i].e.nom+" "+myEleves[i].e.prenom+" - "+myEleves[i].e.classe;sel.add(o)}}if(selP){selP.innerHTML="";for(var i=0;i<myEleves.length;i++){var o=document.createElement("option");o.value=myEleves[i].idx;o.text=myEleves[i].e.nom+" "+myEleves[i].e.prenom+" - "+myEleves[i].e.classe;selP.add(o)}}var zone=document.getElementById("profTables");if(zone){zone.innerHTML="";for(var ci=0;ci<pc.length;ci++){var cl=pc[ci];var list=eleves.filter(function(e){return e.ecole===currentProf.ecole&&e.classe===cl});var ranked=rangList(list,isSec?calcSec:calcPrim);var bid="prof-"+safeId(cl);var h='<div class="print-block" id="'+bid+'"><div class="eppTitle">'+currentProf.ecole+' - '+cl+'</div><table class="a4table"><thead><tr><th>Nom</th><th>Prenom</th><th>Sexe</th>';if(isSec){for(var m=0;m<MATIERES.length;m++)h+="<th>"+MATIERES[m]+"</th>";h+="<th>Total</th><th>Moy</th><th>Rang</th></tr></thead><tbody>";for(var i=0;i<ranked.length;i++){var r=ranked[i];var e=r.e;h+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td>";for(var m=0;m<MATIERES.length;m++){var n=(e.notes||{})[MATIERES[m]];var has=(n&&(n.i1||n.i2||n.dev));h+="<td>"+(has?(((n.i1||0)+(n.i2||0)+(n.dev||0)*2)/4).toFixed(2):"-")+"</td>"}h+="<td>"+r.total.toFixed(2)+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}}else{h+="<th>Exp Ecrite</th><th>Lecture</th><th>Maths</th><th>Total</th><th>Moy</th><th>Rang</th></tr></thead><tbody>";for(var i=0;i<ranked.length;i++){var r=ranked[i];var e=r.e;var pp2=e.prim||{exp:0,lecture:0,maths:0};h+="<tr><td>"+e.nom+"</td><td>"+e.prenom+"</td><td>"+shortSexe(e.sexe)+"</td><td>"+(pp2.exp||0)+"</td><td>"+(pp2.lecture||0)+"</td><td>"+(pp2.maths||0)+"</td><td>"+r.total.toFixed(2)+"</td><td>"+r.moy.toFixed(2)+"</td><td>"+r.rang+"</td></tr>";}}h+="</tbody></table></div>";zone.innerHTML+=h;}}}}
 refreshMaintenanceUI();render();hideAllTabs();
-</script></body></html>
+</script> 
+  <style>
+.voeux2027{position:relative;overflow:hidden;background:#0f3d2e;color:#fff;border:2px solid #ffcc00;border-radius:14px;padding:22px 14px;text-align:center;margin-bottom:14px}
+.voeux2027 h3{margin:0 0 8px;color:#ffcc00;font-size:20px;position:relative;z-index:2}
+.voeux2027 p{margin:0;font-weight:700;line-height:1.5;position:relative;z-index:2}
+.etoile{position:absolute;color:#ffe66d;animation:briller 2.5s ease-in-out infinite alternate,flotter 6s ease-in-out infinite alternate;z-index:1;pointer-events:none}
+@keyframes briller{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
+@keyframes flotter{from{margin-top:0}to{margin-top:-14px}}
+.hist-box{margin-top:18px;text-align:left}
+.hist-box table{width:100%}
+.membre-item{background:#eefdf3;border:2px solid #0f7a4d;border-radius:12px;padding:12px;margin:8px 0;text-align:left}
+.rejet-banner{background:#fdecea;border:2px solid #c0392b;color:#7b1410;border-radius:12px;padding:14px;margin:12px;font-weight:700;text-align:center}
+</style>
+<div class="modal" id="membresBureauModal"><div class="modalBox">
+<h2>👥 Membres du bureau d'organisation</h2>
+<div id="listeMembresBureau"></div>
+<div id="formMembreBureau" style="display:none">
+<h3>Inscrire un membre (Bureau)</h3>
+<input id="mbNom" placeholder="Nom"><input id="mbPrenom" placeholder="Prenom">
+<input id="mbFonction" placeholder="Fonction (ex: Président, Secrétaire...)">
+<input id="mbTel" placeholder="Téléphone">
+<button class="btn" onclick="ajouterMembreBureau()">✅ Inscrire le membre</button>
+</div>
+<button class="btn" style="background:#ddd;color:#111" onclick="closeModal('membresBureauModal')">Fermer</button>
+</div></div>
+<script>
+(function(){
+var membres=[];try{membres=JSON.parse(localStorage.getItem('ayou_membres_bureau')||'[]')}catch(e){}
+var histo=[];try{histo=JSON.parse(localStorage.getItem('ayou_historique')||'[]')}catch(e){}
+var fbOk=false,known={},baseline=Date.now()+6000;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function nowTxt(){return new Date().toLocaleString('fr-FR')}
+function saveExtra(){try{localStorage.setItem('ayou_membres_bureau',JSON.stringify(membres));localStorage.setItem('ayou_historique',JSON.stringify(histo))}catch(e){}
+ if(typeof dbRef!=='undefined'&&dbRef){try{dbRef.child('ayou_membres_bureau').set(membres);dbRef.child('ayou_historique').set(histo)}catch(e){}}}
+function logH(action,p,raison){var id=action+'|'+(p?p.email:'')+'|'+Date.now();
+ histo.unshift({id:id,date:nowTxt(),action:action,nom:p?(p.nom+' '+p.prenom):'',raison:raison||''});
+ if(histo.length>500)histo=histo.slice(0,500);saveExtra();renderHisto();}
+function decision(p){if(!p)return '-';if(p.statutValidation==='Validé'||p.statutValidation==='Corrigé')return 'Oui';
+ if(p.statutValidation==='Rejeté')return 'Non';return 'En attente';}
+/* Voeux 2027, sans toucher aux publicités */
+var ads=document.querySelector('.ads-box');
+if(ads&&!document.getElementById('voeux2027')){var v=document.createElement('div');v.className='voeux2027';v.id='voeux2027';
+ var stars='';for(var i=0;i<45;i++){stars+='<span class="etoile" style="left:'+(Math.random()*97)+'%;top:'+(Math.random()*88)+'%;font-size:'+(8+Math.random()*14)+'px;animation-delay:'+(Math.random()*3)+'s">★</span>'}
+ v.innerHTML=stars+'<h3>✨ Meilleurs vœux 2027 ✨</h3><p>À tous les encadrants et au comité d\'organisation des Cours de Vacances d\'Ayou : santé, réussite et bonheur pour cette nouvelle année !</p>';
+ ads.parentNode.insertBefore(v,ads.nextSibling);}
+/* Mot de passe oublié */
+var fm=document.querySelector('#forgotModal .modalBox');
+if(fm)fm.innerHTML='<h2>🔑 Mot de passe oublié</h2><p style="text-align:center;font-weight:800;font-size:17px;line-height:1.6">Contactez le Point Focal pour le réinitialiser</p><button class="btn" style="background:#ddd;color:#111" onclick="closeModal(\'forgotModal\');openModal(\'loginModal\')">Retour à la connexion</button>';
+/* Bouton membres dans les 3 traits, en bas */
+var drawer=document.querySelector('.drawer-body');
+if(drawer&&!document.getElementById('btnMembresBureau')){var b=document.createElement('button');
+ b.className='drawer-btn';b.id='btnMembresBureau';
+ b.innerHTML='👥 Membres du bureau d\'organisation<small>Voir les membres du bureau</small>';
+ b.onclick=function(){closeDrawer();renderMembres();openModal('membresBureauModal')};
+ drawer.appendChild(b);}
+window.renderMembres=function(){var z=document.getElementById('listeMembresBureau');if(!z)return;
+ var peut=(typeof currentRole!=='undefined'&&(currentRole==='BUREAU'||currentRole==='POINTFOCAL'));
+ document.getElementById('formMembreBureau').style.display=peut?'block':'none';
+ if(!membres.length){z.innerHTML='<p class="small">Aucun membre inscrit pour le moment.</p>';return}
+ z.innerHTML=membres.map(function(m,i){return '<div class="membre-item"><b>'+(i+1)+'. '+esc(m.nom)+' '+esc(m.prenom)+'</b><br>'+esc(m.fonction||'')+(m.tel?'<br>📞 '+esc(m.tel):'')+(peut?'<br><button class="btn" style="background:#c0392b;color:#fff" onclick="supprimerMembreBureau('+i+')">🗑️ Supprimer</button>':'')+'</div>'}).join('');};
+window.ajouterMembreBureau=function(){var n=document.getElementById('mbNom').value.trim(),p=document.getElementById('mbPrenom').value.trim();
+ if(!n||!p){alert('Mets le nom et le prenom du membre');return}
+ membres.push({nom:n,prenom:p,fonction:document.getElementById('mbFonction').value.trim(),tel:document.getElementById('mbTel').value.trim()});
+ saveExtra();renderMembres();alert('Membre inscrit ! Il s\'affiche maintenant dans les 3 traits.');};
+window.supprimerMembreBureau=function(i){if(!confirm('Supprimer ce membre ?'))return;membres.splice(i,1);saveExtra();renderMembres();};
+/* Historique en bas du bouton Imprimer, base des encadrants */
+var tabEnc=document.querySelector('#tab-bureau-encadrants .card');
+if(tabEnc&&!document.getElementById('historiqueBox')){var h=document.createElement('div');
+ h.className='hist-box';h.id='historiqueBox';
+ h.innerHTML='<h3>📜 Historique</h3><div style="overflow:auto"><table><thead><tr><th>Date et heure</th><th>Action</th><th>Encadrant</th><th>Observation</th></tr></thead><tbody id="tbodyHistorique"></tbody></table></div>';
+ tabEnc.appendChild(h);}
+window.renderHisto=function(){var tb=document.getElementById('tbodyHistorique');if(!tb)return;
+ tb.innerHTML=histo.length?histo.map(function(x){return '<tr><td>'+esc(x.date)+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.nom)+'</td><td>'+esc(x.raison||'-')+'</td></tr>'}).join('')
+ :'<tr><td colspan="4">Aucune action pour le moment.</td></tr>';};
+/* Valider / Supprimer = rejeter avec raison */
+window.validerEncadrant=function(i){var p=profs[i];if(!p)return;p.statutValidation='Validé';p.decision='Oui';p.observation=p.observation||'';
+ logH('✅ Validé (Décision : Oui)',p,'');save();render();alert('Validé ! Décision : Oui');};
+window.supprimerEncadrant=function(i){var p=profs[i];if(!p)return;
+ var r=prompt('Pourquoi supprimer / rejeter '+p.nom+' '+p.prenom+' ?\nÉcris la raison (ex: manque de place) :','');
+ if(r===null)return;r=r.trim();if(!r){alert('Il faut écrire la raison');return}
+ p.statutValidation='Rejeté';p.decision='Non';p.observation=r;
+ logH('❌ Supprimé / Rejeté (Décision : Non)',p,r);save();render();alert('Décision : Non\nObservation : '+r);};
+var oldCorriger=window.corrigerEncadrant;
+if(oldCorriger)window.corrigerEncadrant=function(i){var p=profs[i];oldCorriger(i);
+ if(p&&p.statutValidation==='Corrigé')logH('✏️ Corrigé',p,p.ecole||'');};
+/* Colonnes N° d'ordre, Décision, Observation */
+function addCols(tbodyId,afterClasse){var tb=document.getElementById(tbodyId);if(!tb)return;
+ var table=tb.closest('table');if(!table)return;var head=table.querySelector('thead tr');
+ if(head&&!head.dataset.ajout){head.dataset.ajout='1';
+  var th=document.createElement('th');th.textContent="N° d'ordre";head.insertBefore(th,head.firstChild);
+  var ref=head.children[afterClasse+1]||null;
+  var d=document.createElement('th');d.textContent='Décision';head.insertBefore(d,ref);
+  var o=document.createElement('th');o.textContent='Observation';head.insertBefore(o,ref);}
+ if(typeof profs==='undefined')return;
+ for(var i=0;i<tb.rows.length&&i<profs.length;i++){var row=tb.rows[i];
+  if(row.dataset.ajout)continue;row.dataset.ajout='1';var p=profs[i];
+  var c=row.insertCell(0);c.textContent=i+1;
+  var dc=row.insertCell(afterClasse+1);dc.textContent=decision(p);
+  dc.style.fontWeight='900';dc.style.color=decision(p)==='Oui'?'green':decision(p)==='Non'?'red':'#b26a00';
+  var oc=row.insertCell(afterClasse+2);oc.textContent=p.observation||'-';}}
+function tick(){
+ if(!fbOk&&typeof dbRef!=='undefined'&&dbRef){fbOk=true;
+  dbRef.child('ayou_membres_bureau').on('value',function(s){if(s.val()!==null){membres=toArray(s.val());renderMembres();}});
+  dbRef.child('ayou_historique').on('value',function(s){if(s.val()!==null){histo=toArray(s.val());renderHisto();}});}
+ if(typeof profs!=='undefined'){profs.forEach(function(p){
+   if(p.email&&!known[p.email]){known[p.email]=1;
+    if(Date.now()>baseline)logH('📝 Inscription',p,'');}});}
+ addCols('tbodyEncadrants',8);   /* après Classe, dernière colonne */
+ addCols('tbodyValidations',5);  /* après Classe, avant Statut */
+ renderHisto();
+ /* Compte de l'encadrant rejeté */
+ var old=document.getElementById('rejetBanner');if(old)old.remove();
+ if(typeof currentRole!=='undefined'&&currentRole==='PROF'&&typeof currentProf!=='undefined'&&currentProf&&currentProf.statutValidation==='Rejeté'){
+  var app=document.getElementById('app');if(app){var d=document.createElement('div');
+   d.className='rejet-banner';d.id='rejetBanner';
+   d.innerHTML='❌ Décision : Non<br>Observation du Bureau : '+esc(currentProf.observation||'-');
+   app.insertBefore(d,app.firstChild);}}
+}
+setInterval(tick,800);tick();renderMembres();renderHisto();
+})();
+</script>
+</body></html>
