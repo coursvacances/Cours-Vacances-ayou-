@@ -300,5 +300,64 @@ function tick(){
 }
 setInterval(tick,800);tick();renderMembres();renderHisto();
 })();
+</script> 
+  <style>
+.etoile{animation:briller .6s ease-in-out infinite alternate,flotter 1.2s ease-in-out infinite alternate!important}
+.annee2027{display:block;font-size:64px;font-weight:900;color:#ffcc00;letter-spacing:4px;line-height:1.1;text-shadow:0 0 18px #ffe66d,0 4px 0 #b26a00;animation:bouger2027 .8s ease-in-out infinite alternate;position:relative;z-index:2}
+@keyframes bouger2027{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.15) rotate(2deg)}}
+.voeux2027 h3{font-size:22px!important}
+</style>
+<script>
+(function(){
+/* 2027 en gros qui bouge */
+var v=document.getElementById('voeux2027');
+if(v){var h=v.querySelector('h3');
+ if(h&&!v.querySelector('.annee2027'))h.innerHTML='✨ Meilleurs vœux ✨<span class="annee2027">2027</span>';}
+/* 1. Membres du bureau juste après les 3 rubriques, texte du milieu en bas */
+var btn=document.getElementById('btnMembresBureau');
+var rubriques=document.querySelectorAll('.drawer-body .drawer-btn');
+if(btn&&rubriques.length>=3){rubriques[2].parentNode.insertBefore(btn,rubriques[2].nextSibling);}
+/* 2. Inscription des membres dans les menus du Bureau seulement */
+window.modeInscriptionMembre=false;
+var oldRender=window.renderMembres;
+window.renderMembres=function(){if(oldRender)oldRender();
+ var f=document.getElementById('formMembreBureau');
+ if(f)f.style.display=window.modeInscriptionMembre?'block':'none';};
+if(btn)btn.onclick=function(){window.modeInscriptionMembre=false;closeDrawer();renderMembres();openModal('membresBureauModal');};
+function ajouterMenuBureau(){
+ if(document.getElementById('btnInscrireMembres'))return;
+ var boutons=document.querySelectorAll('button');
+ for(var i=0;i<boutons.length;i++){var t=boutons[i].textContent||'';
+  if(t.indexOf('Validation')>-1&&boutons[i].id!=='btnMembresBureau'&&!boutons[i].classList.contains('drawer-btn')){
+   var b=document.createElement('button');b.id='btnInscrireMembres';
+   b.className=boutons[i].className;b.textContent='👥 Inscrire les membres du bureau';
+   b.onclick=function(){window.modeInscriptionMembre=true;renderMembres();openModal('membresBureauModal');};
+   boutons[i].parentNode.insertBefore(b,boutons[i].nextSibling);return;}}}
+setInterval(ajouterMenuBureau,800);ajouterMenuBureau();
+/* 3. Repêcher / Reprendre dans l'Historique */
+window.reprendreEncadrant=function(nomComplet){
+ if(typeof profs==='undefined')return;
+ for(var i=0;i<profs.length;i++){var p=profs[i];
+  if((p.nom+' '+p.prenom)===nomComplet&&p.statutValidation==='Rejeté'){
+   if(!confirm('Repêcher '+nomComplet+' ? Il va revenir en attente de validation.'))return;
+   p.statutValidation='En attente';p.decision='En attente';p.observation='';
+   save();render();alert('✅ '+nomComplet+' est repêché. Le Bureau peut le valider à nouveau.');return;}}
+ alert('Cet encadrant a déjà été repris ou validé.');};
+function ajouterRepecher(){
+ var tb=document.getElementById('tbodyHistorique');if(!tb)return;
+ var table=tb.closest('table');var head=table?table.querySelector('thead tr'):null;
+ if(head&&!head.dataset.repecher){head.dataset.repecher='1';
+  var th=document.createElement('th');th.textContent='Repêcher';head.appendChild(th);}
+ for(var i=0;i<tb.rows.length;i++){var row=tb.rows[i];
+  if(row.dataset.repecher||row.cells.length<3)continue;row.dataset.repecher='1';
+  var c=row.insertCell(-1);
+  if(row.cells[1].textContent.indexOf('Rejeté')>-1){
+   var nom=row.cells[2].textContent.trim();
+   var b=document.createElement('button');b.textContent='↩️ Reprendre';
+   b.style.cssText='background:#0f7a4d;color:#fff;border:none;border-radius:6px;padding:6px 10px;font-weight:800;cursor:pointer';
+   (function(n){b.onclick=function(){reprendreEncadrant(n);};})(nom);
+   c.appendChild(b);}else c.textContent='-';}}
+setInterval(ajouterRepecher,800);ajouterRepecher();
+})();
 </script>
 </body></html>
