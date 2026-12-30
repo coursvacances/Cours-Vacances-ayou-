@@ -456,5 +456,17 @@ function rendreTableauxGlissants(){
 rendreTableauxGlissants();
 setInterval(rendreTableauxGlissants,1500);
 })();
+</script> 
+  <style>
+#historiqueSection,#historiqueSection *{opacity:1!important;visibility:visible!important;animation:none!important}
+#tracesBureau{display:none!important}
+</style>
+<script>
+setTimeout(function(){
+ if(typeof renderHistorique==='function'){
+  renderHistorique(); /* dernier affichage propre */
+  window.renderHistorique=function(){}; /* après ça, plus de redessin, plus de clignotement */
+ }
+},2000);
 </script>
 </body></html>
