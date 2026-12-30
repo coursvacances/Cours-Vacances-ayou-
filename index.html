@@ -468,29 +468,5 @@ setTimeout(function(){
   window.renderHistorique=function(){}; /* après ça, plus de redessin, plus de clignotement */
  }
 },2000);
-</script> 
-  <style>
-#historiqueFixe,#historiqueFixe *{opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
-#tracesBureau{display:none!important}
-</style>
-<script>
-setTimeout(function(){
- var sec=document.getElementById('historiqueSection');
- if(!sec||document.getElementById('historiqueFixe'))return;
- if(typeof renderHistorique==='function')renderHistorique();
- var copie=sec.cloneNode(true);
- copie.id='historiqueFixe';
- var traces=copie.querySelector('#tracesBureau');
- if(traces)traces.remove();
- sec.parentNode.insertBefore(copie,sec.nextSibling);
- sec.style.setProperty('display','none','important');
- var boutons=document.querySelectorAll('button');
- for(var i=0;i<boutons.length;i++){
-  if((boutons[i].textContent||'').indexOf('Historique')>-1){
-   boutons[i].addEventListener('click',function(e){
-    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-    copie.style.display=(copie.style.display==='none')?'block':'none';
-   },true);}}
-},2500);
 </script>
 </body></html>
